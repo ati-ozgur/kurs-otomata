@@ -70,7 +70,7 @@ flowchart TD
     I --> C["ε-geçişleriyle birleştir"]
 ```
 
----
+
 
 ## Durum 1: R = a (a ∈ Σ)
 
@@ -84,7 +84,7 @@ flowchart LR
     q1 -- a --> q2(((q2)))
 ```
 
----
+
 
 ## Durum 2: R = ε
 
@@ -97,7 +97,7 @@ flowchart LR
     start(( )) --> q1(((q1)))
 ```
 
----
+
 
 ## Durum 3: R = ∅
 
@@ -112,7 +112,7 @@ flowchart LR
 
 > Dikkat: `ε` ile `∅` farklıdır! `{ε}` bir eleman içerir, `∅` hiç içermez.
 
----
+
 
 ## Durum 4: R = R₁ ∪ R₂ (Birleşim)
 
@@ -134,7 +134,7 @@ flowchart LR
     end
 ```
 
----
+
 
 ## Durum 5: R = R₁ ∘ R₂ (Birleştirme)
 
@@ -155,7 +155,7 @@ flowchart LR
     end
 ```
 
----
+
 
 ## Durum 6: R = R₁* (Yıldız)
 
@@ -173,7 +173,7 @@ flowchart LR
     f1 -- ε --> s1
 ```
 
----
+
 
 ## Yıldızda Sık Yapılan Hata
 
@@ -183,7 +183,7 @@ flowchart LR
 - Yeni q₀'a hiçbir geçiş gelmez → yalnızca ε'yi ek olarak kabul eder
 - Kural: ε-geri dönüşleri N₁'in başlangıcına (s1) gider, q₀'a değil
 
----
+
 
 ## Örnek: (ab ∪ a)*
 
@@ -203,7 +203,7 @@ flowchart TD
 3. `ab ∪ a` → birleşim kuralı
 4. `(ab ∪ a)*` → yıldız kuralı
 
----
+
 
 ## Örnek: Son BOSO
 
@@ -226,7 +226,7 @@ flowchart LR
 - Üst kol: `ab` · Alt kol: `a`
 - Kabul durumlarından `u`'ya geri ε-geçişleri
 
----
+
 
 ## Özet
 
