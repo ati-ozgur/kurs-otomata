@@ -1,0 +1,5 @@
+/* Quarto fills Mermaid subgraphs with a dark gray; use a light background instead. */
+.cluster rect {
+  fill: #f8f9fa !important;
+  stroke: #adb5bd !important;
+}
