@@ -17,6 +17,7 @@ book:
     - non-deterministic-finite-automaton-tr.qmd
     - enfa-to-nfa-tr.qmd
     - regular-languages-tr.qmd
+    - regex-tr.qmd
     - summary.qmd
     - references.qmd
 

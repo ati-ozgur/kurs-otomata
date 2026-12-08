@@ -1,0 +1,15 @@
+# regex
+
+## regex BOSO değişimi
+
+# $\text{Regex} \rightleftarrows \text{BOSO} = \text{DFA}$
+
+**Verilen:** regex $R$  
+**İstenen:** BOSO $N$
+
+1. $\varepsilon$
+2. $\emptyset$
+3. $a$
+4. $R_1 \cup R_2$
+5. $R_1 R_2$
+6. $(R_1)^*$
