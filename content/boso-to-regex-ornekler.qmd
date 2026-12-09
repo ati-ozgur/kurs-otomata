@@ -22,7 +22,7 @@ Aşağıdaki tüm örneklerde alfabe Σ = {a, b}, başlangıç durumu **q1**, ka
 
 
 
-### Örnek 1: a*b
+### Örnek: 
 
 ```{mermaid}
 flowchart LR
@@ -50,7 +50,7 @@ flowchart LR
 
 
 
-### Örnek 2: ab*
+### Örnek: 
 
 Bu kez döngü kabul durumunda:
 
@@ -79,9 +79,29 @@ flowchart LR
 > Örnek 1 ile karşılaştırın: orada döngü oktan **önce** geldiği için `a*b` elde edildi.
 > Burada döngü oktan **sonra** geldiği için `ab*` elde edildi.
 
-### Örnek: (ab ∪ a)*
+### Örnek:
+
+
+Aynı dili tanıyan en küçük DOSO:
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q0(((q0)))
+    q0 -- a --> q1(((q1)))
+    q0 -- b --> d((d))
+    q1 -- a --> q1
+    q1 -- b --> q0
+    d -- a,b --> d
+```
+
+- `q0`: başlangıç; boş dizgi ve "ab" ile biten dizgiler (kabul)
+- `q1`: son okunan a (kabul)
+- `d`: tuzak durumu; b ile başlayan ya da "bb" içeren dizgiler buraya düşer
+
+**Kontrol:** ε, "a", "ab", "aab" ve "aba" kabul edilir; "b", "ba" ve "abb" reddedilir.
 
 Dönüşümü içten dışa uygulayalım:
+
 
 ```{mermaid}
 flowchart TD
@@ -101,7 +121,11 @@ flowchart TD
 
 
 
-### Örnek 3: b(bb)*
+
+
+
+
+### Örnek:
 
 Hiç döngü yok:
 
@@ -130,7 +154,7 @@ flowchart LR
 
 
 
-### Örnek 4: a(ba)*
+### Örnek:
 
 ```{mermaid}
 flowchart LR
@@ -157,30 +181,10 @@ flowchart LR
 
 > Aynı dil `(ab)*a` olarak da yazılabilir.
 
-### Örnek: Son BOSO
-
-```{mermaid}
-flowchart LR
-    start(( )) --> q0(((q0)))
-    q0 -- ε --> u((u))
-    u -- ε --> p1((p1))
-    u -- ε --> r1((r1))
-    p1 -- a --> p2((p2))
-    p2 -- ε --> p3((p3))
-    p3 -- b --> p4(((p4)))
-    r1 -- a --> r2(((r2)))
-    p4 -- ε --> u
-    r2 -- ε --> u
-```
-
-- `q0`: yıldız için yeni başlangıç (kabul)
-- `u`: birleşim için yeni başlangıç
-- Üst kol: `ab` · Alt kol: `a`
-- Kabul durumlarından `u`'ya geri ε-geçişleri
 
 
 
-### Örnek 5: a*b(ba*b)*
+### Örnek: 
 
 ```{mermaid}
 flowchart LR
@@ -207,7 +211,7 @@ flowchart LR
 
 
 
-### Örnek 6: a*b(a ∪ ba*b)*
+### Örnek: 
 
 Örnek 5'e q2 üzerinde a döngüsü eklenmiş hali:
 
@@ -242,6 +246,26 @@ q2'nin döngüsü artık (a ∪ ba\*b)'dir.
 
 > Örnek 5 ile tek fark: q2'nin a döngüsü olduğu için q2'nin döngü etiketine `a ∪` kısmı eklenir.
 
+### Örnek: 
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q0(((q0)))
+    q0 -- ε --> u((u))
+    u -- ε --> p1((p1))
+    u -- ε --> r1((r1))
+    p1 -- a --> p2((p2))
+    p2 -- ε --> p3((p3))
+    p3 -- b --> p4(((p4)))
+    r1 -- a --> r2(((r2)))
+    p4 -- ε --> u
+    r2 -- ε --> u
+```
+
+- `q0`: yıldız için yeni başlangıç (kabul)
+- `u`: birleşim için yeni başlangıç
+- Üst kol: `ab` · Alt kol: `a`
+- Kabul durumlarından `u`'ya geri ε-geçişleri
 
 
 ### Özet
