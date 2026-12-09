@@ -108,7 +108,7 @@ flowchart LR
 ### Örnek:
 
 
-Aynı dili tanıyan en küçük DOSO:
+Aynı dili tanıyan en küçük BSO:
 
 ```{mermaid}
 flowchart LR
