@@ -8,6 +8,11 @@
 - https://www.w3schools.com/tools/tool_regex.php
 
 
+
+{{< include content/tables/table-regex-reference-tr.md >}}
+
+
+
 ## Düzenli İfadeden (Regex) BOSO'ya Dönüşüm
 
 - $\text{Düzenli ifade} \rightleftarrows \text{BOSO} = \text{BSO}$
