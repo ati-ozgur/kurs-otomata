@@ -239,7 +239,7 @@ flowchart LR
 
 ### Örnek: 
 
-Örnek 5'e q2 üzerinde a döngüsü eklenmiş hali:
+Bir önceki örneğe q2 üzerinde a döngüsü eklenmiş hali:
 
 ```{mermaid}
 flowchart LR
