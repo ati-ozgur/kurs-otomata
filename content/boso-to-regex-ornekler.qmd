@@ -21,6 +21,32 @@ Aşağıdaki tüm örneklerde alfabe Σ = {a, b}, başlangıç durumu **q1**, ka
 Örnekler basitten karmaşığa doğru sıralanmıştır.
 
 
+### Örnek:
+
+En basit örnek: yalnızca q1 --a--> q2 geçişi var.
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q1((q1))
+    q1 -- a --> q2(((q2)))
+```
+
+**Adım 1:** S ve F'yi ekle: S --ε--> q1 ve q2 --ε--> F.
+
+**Adım 2:** q1'i ele. q1'in döngüsü yok:
+
+- S → q1 → q2 yolu S --a--> q2 olur
+
+**Adım 3:** q2'yi ele. q2'nin döngüsü yok:
+
+- S → q2 → F yolu S --a--> F olur
+
+**Sonuç:** `a`
+
+**Anlamı:** BOSO yalnızca tek harflik "a" dizgisini kabul eder.
+"a" kabul edilir; boş dizgi, "b" ve "aa" reddedilir.
+
+
 
 ### Örnek: 
 
@@ -46,7 +72,7 @@ flowchart LR
 **Anlamı:** istenen sayıda a, ardından tek bir b.
 "b", "ab" ve "aaab" kabul edilir; "a" ve "ba" reddedilir.
 
-> Daha da basit bir örnek: yalnızca q1 --a--> q2 geçişi olan BOSO'nun düzenli ifadesi `a`'dır.
+
 
 
 
