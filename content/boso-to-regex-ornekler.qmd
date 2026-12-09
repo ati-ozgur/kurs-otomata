@@ -79,7 +79,7 @@ flowchart LR
 > Örnek 1 ile karşılaştırın: orada döngü oktan **önce** geldiği için `a*b` elde edildi.
 > Burada döngü oktan **sonra** geldiği için `ab*` elde edildi.
 
-## Örnek: (ab ∪ a)*
+### Örnek: (ab ∪ a)*
 
 Dönüşümü içten dışa uygulayalım:
 
@@ -98,27 +98,6 @@ flowchart TD
 4. `(ab ∪ a)*` → yıldız kuralı
 
 
-
-## Örnek: Son BOSO
-
-```{mermaid}
-flowchart LR
-    start(( )) --> q0(((q0)))
-    q0 -- ε --> u((u))
-    u -- ε --> p1((p1))
-    u -- ε --> r1((r1))
-    p1 -- a --> p2((p2))
-    p2 -- ε --> p3((p3))
-    p3 -- b --> p4(((p4)))
-    r1 -- a --> r2(((r2)))
-    p4 -- ε --> u
-    r2 -- ε --> u
-```
-
-- `q0`: yıldız için yeni başlangıç (kabul)
-- `u`: birleşim için yeni başlangıç
-- Üst kol: `ab` · Alt kol: `a`
-- Kabul durumlarından `u`'ya geri ε-geçişleri
 
 
 
@@ -177,6 +156,27 @@ flowchart LR
 "a", "aba" ve "ababa" kabul edilir; "ab", "aa" ve boş dizgi reddedilir.
 
 > Aynı dil `(ab)*a` olarak da yazılabilir.
+
+### Örnek: Son BOSO
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q0(((q0)))
+    q0 -- ε --> u((u))
+    u -- ε --> p1((p1))
+    u -- ε --> r1((r1))
+    p1 -- a --> p2((p2))
+    p2 -- ε --> p3((p3))
+    p3 -- b --> p4(((p4)))
+    r1 -- a --> r2(((r2)))
+    p4 -- ε --> u
+    r2 -- ε --> u
+```
+
+- `q0`: yıldız için yeni başlangıç (kabul)
+- `u`: birleşim için yeni başlangıç
+- Üst kol: `ab` · Alt kol: `a`
+- Kabul durumlarından `u`'ya geri ε-geçişleri
 
 
 
