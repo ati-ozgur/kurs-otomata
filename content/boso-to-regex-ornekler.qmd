@@ -1,0 +1,215 @@
+
+## BOSO'dan Düzenli İfadeye (Regex) Dönüşüm: Durum Eleme
+
+Standart yöntem **durum elemedir** (state elimination). Her adımda bir durum kaldırılır ve
+o durumdan geçen yollar, geçişlerin üzerine yazılan düzenli ifadelerle değiştirilir.
+
+**Kural:** k durumu kaldırılırken, her i → k → j yolu şu etiketle değiştirilir:
+
+$$R(i,k) \cdot R(k,k)^* \cdot R(k,j)$$
+
+Eğer i'den j'ye zaten bir geçiş varsa, yeni etiket onunla **birleşim** (∪) ile birleştirilir.
+
+**Ortak adımlar:**
+
+1. Yeni bir başlangıç durumu **S** ve yeni bir son durum **F** ekle:
+   S --ε--> q1 ve q2 --ε--> F. Böylece S'ye hiç geçiş gelmez, F'den hiç geçiş çıkmaz.
+2. Ara durumları tek tek ele (önce q1, sonra q2).
+3. Geriye kalan S → F geçişinin etiketi, aranan düzenli ifadedir.
+
+Aşağıdaki tüm örneklerde alfabe Σ = {a, b}, başlangıç durumu **q1**, kabul durumu **q2**'dir.
+Örnekler basitten karmaşığa doğru sıralanmıştır.
+
+
+
+### Örnek 1: a*b
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q1((q1))
+    q1 -- a --> q1
+    q1 -- b --> q2(((q2)))
+```
+
+**Adım 1:** S ve F'yi ekle: S --ε--> q1 ve q2 --ε--> F.
+
+**Adım 2:** q1'i ele. q1'in a ile kendine dönen geçişi (döngüsü) var, bu yüzden ortadaki terim a*'dır:
+
+- S → q1 → q2 yolu S --a\*b--> q2 olur
+
+**Adım 3:** q2'yi ele. q2'nin döngüsü yok:
+
+- S → q2 → F yolu S --a\*b--> F olur
+
+**Sonuç:** `a*b`
+
+**Anlamı:** istenen sayıda a, ardından tek bir b.
+"b", "ab" ve "aaab" kabul edilir; "a" ve "ba" reddedilir.
+
+> Daha da basit bir örnek: yalnızca q1 --a--> q2 geçişi olan BOSO'nun düzenli ifadesi `a`'dır.
+
+
+
+### Örnek 2: ab*
+
+Bu kez döngü kabul durumunda:
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q1((q1))
+    q1 -- a --> q2(((q2)))
+    q2 -- b --> q2
+```
+
+**Adım 1:** S ve F'yi ekle: S --ε--> q1 ve q2 --ε--> F.
+
+**Adım 2:** q1'i ele. q1'in döngüsü yok:
+
+- S → q1 → q2 yolu S --a--> q2 olur
+
+**Adım 3:** q2'yi ele. q2'nin b ile döngüsü var, bu yüzden ortadaki terim b*'dır:
+
+- S → q2 → F yolu S --ab\*--> F olur
+
+**Sonuç:** `ab*`
+
+**Anlamı:** tek bir a, ardından istenen sayıda b.
+"a", "ab" ve "abbb" kabul edilir; "b" ve "aba" reddedilir.
+
+> Örnek 1 ile karşılaştırın: orada döngü oktan **önce** geldiği için `a*b` elde edildi.
+> Burada döngü oktan **sonra** geldiği için `ab*` elde edildi.
+
+
+
+### Örnek 3: b(bb)*
+
+Hiç döngü yok:
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q1((q1))
+    q1 -- b --> q2(((q2)))
+    q2 -- b --> q1
+```
+
+**Adım 1:** S ve F'yi ekle: S --ε--> q1 ve q2 --ε--> F.
+
+**Adım 2:** q1'i ele. q1'in döngüsü olmadığı için giriş ve çıkış etiketlerinin arasına hiçbir şey gelmez:
+
+- S → q1 → q2 yolu S --b--> q2 olur
+- q2 → q1 → q2 yolu q2 --bb--> q2 olur; bu yeni bir döngüdür
+
+**Adım 3:** q2'yi ele. Döngüsü bb'dir:
+
+- S → q2 → F yolu S --b(bb)\*--> F olur
+
+**Sonuç:** `b(bb)*`
+
+**Anlamı:** BOSO, tek uzunlukta b dizgilerini kabul eder.
+"b", "bbb" ve "bbbbb" kabul edilir; "bb" ve boş dizgi reddedilir, çünkü q1'de biterler.
+
+
+
+### Örnek 4: a(ba)*
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q1((q1))
+    q1 -- a --> q2(((q2)))
+    q2 -- b --> q1
+```
+
+**Adım 1:** S ve F'yi ekle: S --ε--> q1 ve q2 --ε--> F.
+
+**Adım 2:** q1'i ele. q1'in döngüsü yok:
+
+- S → q1 → q2 yolu S --a--> q2 olur
+- q2 → q1 → q2 yolu q2 --ba--> q2 olur; bu yeni bir döngüdür
+
+**Adım 3:** q2'yi ele. Döngüsü ba'dır:
+
+- S → q2 → F yolu S --a(ba)\*--> F olur
+
+**Sonuç:** `a(ba)*`
+
+**Anlamı:** a ve b sırayla gelir; dizgi a ile başlar ve a ile biter.
+"a", "aba" ve "ababa" kabul edilir; "ab", "aa" ve boş dizgi reddedilir.
+
+> Aynı dil `(ab)*a` olarak da yazılabilir.
+
+
+
+### Örnek 5: a*b(ba*b)*
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q1((q1))
+    q1 -- a --> q1
+    q1 -- b --> q2(((q2)))
+    q2 -- b --> q1
+```
+
+**Adım 1:** S ve F'yi ekle: S --ε--> q1 ve q2 --ε--> F.
+
+**Adım 2:** q1'i ele. q1'in a ile döngüsü var, bu yüzden ortadaki terim a*'dır:
+
+- S → q1 → q2 yolu S --a\*b--> q2 olur
+- q2 → q1 → q2 yolu q2 --ba\*b--> q2 olur; bu yeni bir döngüdür
+
+**Adım 3:** q2'yi ele. Döngüsü artık ba\*b'dir:
+
+- S → q2 → F yolu S --a\*b(ba\*b)\*--> F olur
+
+**Sonuç:** `a*b(ba*b)*`
+
+**Kontrol:** "b", "ab", "bbb" ve "abbab" kabul edilir; "bb" ve "a" reddedilir, çünkü q1'de biterler.
+
+
+
+### Örnek 6: a*b(a ∪ ba*b)*
+
+Örnek 5'e q2 üzerinde a döngüsü eklenmiş hali:
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q1((q1))
+    q1 -- a --> q1
+    q1 -- b --> q2(((q2)))
+    q2 -- a --> q2
+    q2 -- b --> q1
+```
+
+**Adım 1:** S ve F'yi ekle: S --ε--> q1 ve q2 --ε--> F.
+Artık S'ye hiç geçiş gelmez, F'den hiç geçiş çıkmaz.
+
+**Adım 2:** q1'i ele. q1'den geçen her yol *giriş → (q1 döngüsü)\* → çıkış* biçimindedir:
+
+- S → q1 → q2 yolu S --a\*b--> q2 olur
+- q2 → q1 → q2 yolu q2 --ba\*b--> q2 olur ve q2'nin mevcut a döngüsüyle birleşir
+
+q2'nin döngüsü artık (a ∪ ba\*b)'dir.
+
+**Adım 3:** q2'yi ele. S → (q2 döngüsü)\* → F:
+
+- S --a\*b(a ∪ ba\*b)\*--> F
+
+**Sonuç:** `a*b(a ∪ ba*b)*`
+
+**Kontrol:** "b", "aab" ve "bbb" kabul edilir.
+"ab" + "bab" = "abbab" de kabul edilir: q2'den çıkar, q1'e gider, a ile döner ve q2'ye geri gelir.
+"a" ve "bb" reddedilir, çünkü q1'de biterler.
+
+> Örnek 5 ile tek fark: q2'nin a döngüsü olduğu için q2'nin döngü etiketine `a ∪` kısmı eklenir.
+
+
+
+### Özet
+
+| Örnek | Geçişler | Düzenli ifade |
+|---|---|---|
+| 1 | q1 -a-> q1, q1 -b-> q2 | `a*b` |
+| 2 | q1 -a-> q2, q2 -b-> q2 | `ab*` |
+| 3 | q1 -b-> q2, q2 -b-> q1 | `b(bb)*` |
+| 4 | q1 -a-> q2, q2 -b-> q1 | `a(ba)*` |
+| 5 | q1 -a-> q1, q1 -b-> q2, q2 -b-> q1 | `a*b(ba*b)*` |
+| 6 | q1 -a-> q1, q1 -b-> q2, q2 -a-> q2, q2 -b-> q1 | `a*b(a ∪ ba*b)*` |

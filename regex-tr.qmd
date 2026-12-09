@@ -241,3 +241,6 @@ flowchart LR
 
 - Elde edilen BOSO'nın boyutu regex'in uzunluğuyla **doğrusal** büyür
 - Sonuç: **Her düzenli ifadenin tanıdığı dil düzenlidir**
+
+
+{{< include content/boso-to-regex-ornekler.qmd >}}
