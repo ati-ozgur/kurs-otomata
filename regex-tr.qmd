@@ -207,4 +207,174 @@ flowchart LR
 - Sonuç: **Her düzenli ifadenin tanıdığı dil düzenlidir**
 
 
+
+## Thompson Yapısı
+
+- Ken Thompson, 1968: *"Regular Expression Search Algorithm"* (CACM)
+- Dragon Book'taki adı: **McNaughton–Yamada–Thompson algoritması**
+- Sipser yapısı gibi regex üzerinde **tümevarımla** bir ε-BOSO kurar
+- Fark: her parça (N(R)) **katı bir şekle** uyar
+
+**Değişmezler (invariants):**
+
+1. **Tam olarak bir** başlangıç durumu `i` ve **tam olarak bir** kabul durumu `f`
+2. `i`'ye **hiçbir geçiş gelmez**
+3. `f`'den **hiçbir geçiş çıkmaz**
+4. Her durumdan ya tek bir sembol geçişi ya da en fazla iki ε-geçişi çıkar
+
+> Bu değişmezler sayesinde parçalar **istenmeyen yollar oluşturmadan** birbirine yapıştırılabilir. "Yıldızda Sık Yapılan Hata" burada yapısal olarak imkânsızdır.
+
+
+
+## Thompson: Temel Durumlar
+
+**R = ε**
+
+```{mermaid}
+flowchart LR
+    start(( )) --> i((i))
+    i -- ε --> f(((f)))
+```
+
+**R = a** (a ∈ Σ)
+
+```{mermaid}
+flowchart LR
+    start(( )) --> i((i))
+    i -- a --> f(((f)))
+```
+
+**R = ∅**: `i` ve `f` var, aralarında **hiç geçiş yok**
+
+
+
+## Thompson: Birleşim R₁ | R₂
+
+- **İki yeni durum**: yeni başlangıç `i` ve yeni kabul `f`
+- `i`'den N₁ ve N₂'nin başlangıçlarına ε
+- N₁ ve N₂'nin kabul durumlarından `f`'ye ε; f1 ve f2 artık **kabul değil**
+
+```{mermaid}
+flowchart LR
+    start(( )) --> i((i))
+    i -- ε --> s1((s1))
+    i -- ε --> s2((s2))
+    subgraph N1 ["N(R₁)"]
+        s1 -.-> f1((f1))
+    end
+    subgraph N2 ["N(R₂)"]
+        s2 -.-> f2((f2))
+    end
+    f1 -- ε --> f(((f)))
+    f2 -- ε --> f
+```
+
+
+
+## Thompson: Birleştirme R₁R₂
+
+- **Yeni durum yok**: N₁'in kabul durumu ile N₂'nin başlangıç durumu **tek durumda birleştirilir**
+- (Bazı kitaplar bunun yerine f1 → s2 ε-geçişi kullanır; ikisi de doğrudur)
+- Güvenli, çünkü s2'ye hiçbir geçiş gelmez ve f1'den hiçbir geçiş çıkmaz (değişmez 2 ve 3)
+
+```{mermaid}
+flowchart LR
+    start(( )) --> s1((s1))
+    subgraph N1 ["N(R₁)"]
+        s1 -.-> m((f1 = s2))
+    end
+    subgraph N2 ["N(R₂)"]
+        m -.-> f2(((f2)))
+    end
+```
+
+
+
+## Thompson: Yıldız R₁*
+
+- **İki yeni durum** (`i` ve `f`) ve **dört ε-geçişi**:
+    - `i → s1`: N₁'e gir
+    - `i → f`: sıfır tekrar (ε'yi kabul et)
+    - `f1 → s1`: tekrar et
+    - `f1 → f`: çık
+- f1 artık **kabul değil**; tek kabul durumu yeni `f`
+
+```{mermaid}
+flowchart LR
+    start(( )) --> i((i))
+    i -- ε --> s1((s1))
+    subgraph N1 ["N(R₁)"]
+        s1 -.-> f1((f1))
+    end
+    f1 -- "ε (tekrar)" --> s1
+    f1 -- ε --> f(((f)))
+    i -- "ε (sıfır kez)" --> f
+```
+
+
+
+## Sipser ve Thompson Karşılaştırması
+
+| | Sipser (yukarıdaki yapı) | Thompson |
+|---|---|---|
+| Kabul durumu sayısı | Herhangi sayıda | Tam olarak 1 |
+| Birleşim | +1 durum | +2 durum |
+| Birleştirme | N₁'in her kabulünden ε | f1 ve s2 birleştirilir (+0 durum) |
+| Yıldız | +1 durum (kabul eden q₀) | +2 durum (yeni i ve f) |
+| Boyut sınırı | doğrusal | ≤ 2m durum, ≤ 4m geçiş (m = regex uzunluğu) |
+| Amaç | Kısa bir **ispat** | Pratik bir **algoritma** |
+
+- İkisi de **aynı dili** tanıyan BOSO'lar üretir
+- Sipser: daha az durum, daha kısa ispat
+- Thompson: tekdüze yapı, kodlaması kolay
+
+
+
+## Thompson: Klasik Örnek `(a|b)*abb`
+
+Dragon Book, Şekil 3.34 — 11 durum (0–10):
+
+```{mermaid}
+flowchart LR
+    start(( )) --> n0((0))
+    n0 -- ε --> n1((1))
+    n0 -- ε --> n7((7))
+    n1 -- ε --> n2((2))
+    n1 -- ε --> n4((4))
+    n2 -- a --> n3((3))
+    n4 -- b --> n5((5))
+    n3 -- ε --> n6((6))
+    n5 -- ε --> n6
+    n6 -- ε --> n1
+    n6 -- ε --> n7
+    n7 -- a --> n8((8))
+    n8 -- b --> n9((9))
+    n9 -- b --> n10(((10)))
+```
+
+
+
+## Örneğin Adım Adım Kurulumu
+
+1. `a` → 2 →a→ 3, `b` → 4 →b→ 5
+2. `a|b` → yeni başlangıç **1**, yeni kabul **6**: 1→2, 1→4, 3→6, 5→6 (ε)
+3. `(a|b)*` → yeni başlangıç **0**, yeni kabul **7**: 0→1, 0→7 (sıfır kez), 6→1 (tekrar), 6→7 (çık)
+4. `abb` → 7 →a→ 8 →b→ 9 →b→ 10
+5. Birleştirme: `(a|b)*` parçasının kabulü (7) ile `a` parçasının başlangıcı **aynı durum** olur; `a`, `b`, `b` parçaları da aynı şekilde birleştirilir
+
+- Sonuç: tek başlangıç (**0**), tek kabul (**10**)
+- Örnek: `abb` için yol 0 → 7 → 8 → 9 → 10; `babb` için 0 → 1 → 4 → 5 → 6 → 7 → 8 → 9 → 10
+
+
+
+## Thompson Yapısı Pratikte Neden Önemli?
+
+- **Doğrusal boyut**: her işlem en fazla 2 durum ekler → O(m) durum ve geçiş
+- **Hızlı benzetim**: Thompson BOSO'yu BSO'ya çevirmez; o anki **durum kümesini** (ε-kapanışıyla) takip eder
+    - n uzunluğundaki metin için **O(m·n)** süre, üstel patlama yok
+    - Geri izlemeli (backtracking) motorlar (Perl, PCRE) `(a*)*b` gibi kalıplarda üstel sürebilir
+    - RE2, Go `regexp` ve Rust `regex` bu fikri kullanır
+- Elde edilen BOSO istenirse **alt küme kurulumu** ile BSO'ya çevrilebilir
+
+
 {{< include content/boso-to-regex-ornekler.qmd >}}
