@@ -33,9 +33,9 @@ Düzenli diller için üç eşdeğer model vardır:
 
 ```{mermaid}
 flowchart LR
-    DFA -- "her DFA bir BOSO'dır" --> BOSO
-    BOSO -- "alt küme kurulumu" --> DFA
-    REGEX[Regex] -- "bu videonun konusu" --> BOSO
+    BSO -- "her BSO bir BOSO'dır" --> BOSO
+    BOSO -- "alt küme kurulumu" --> BSO
+    REGEX[Regex] -- "bu dersin konusu" --> BOSO
     BOSO -- "GBOSO yöntemi" --> REGEX
 ```
 
