@@ -57,7 +57,7 @@ R, Σ alfabesi üzerinde bir düzenli ifadedir, eğer R şunlardan biriyse:
 **Tümevarımsal durumlar** (R₁ ve R₂ düzenli ifadeler)
 
 4. `R₁ ∪ R₂` — birleşim (union)
-5. `R₁ ∘ R₂` — birleştirme (concatenation)
+5. `R₁ ∘ R₂` — bitiştirme (concatenation)
 6. `R₁*` — yıldız (Kleene star)
 
 
