@@ -1,0 +1,45 @@
+### Örnek:
+
+
+Aynı dili tanıyan en küçük BSO:
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q0(((q0)))
+    q0 -- a --> q1(((q1)))
+    q0 -- b --> d((d))
+    q1 -- a --> q1
+    q1 -- b --> q0
+    d -- a,b --> d
+```
+
+- `q0`: başlangıç; boş dizgi ve "ab" ile biten dizgiler (kabul)
+- `q1`: son okunan a (kabul)
+- `d`: tuzak durumu; b ile başlayan ya da "bb" içeren dizgiler buraya düşer
+
+**Kontrol:** ε, "a", "ab", "aab" ve "aba" kabul edilir; "b", "ba" ve "abb" reddedilir.
+
+Dönüşümü içten dışa uygulayalım:
+
+
+```{mermaid}
+flowchart TD
+    A["a"] --> AB["ab (birleştirme)"]
+    B["b"] --> AB
+    AB --> U["ab ∪ a (birleşim)"]
+    A2["a"] --> U
+    U --> S["(ab ∪ a)* (yıldız)"]
+```
+
+1. `a` ve `b` için temel BOSO'lar
+2. `ab` → birleştirme kuralı
+3. `ab ∪ a` → birleşim kuralı
+4. `(ab ∪ a)*` → yıldız kuralı
+
+
+
+
+
+
+
+
