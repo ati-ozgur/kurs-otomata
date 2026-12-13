@@ -207,6 +207,26 @@ flowchart LR
 - Sonuç: **Her düzenli ifadenin tanıdığı dil düzenlidir**
 
 
+## BOSO'dan Düzenli İfadeye (Regex) Dönüşüm: Durum Eleme
+
+Standart yöntem **durum elemedir** (state elimination). Her adımda bir durum kaldırılır ve
+o durumdan geçen yollar, geçişlerin üzerine yazılan düzenli ifadelerle değiştirilir.
+
+**Kural:** k durumu kaldırılırken, her i → k → j yolu şu etiketle değiştirilir:
+
+$$R(i,k) \cdot R(k,k)^* \cdot R(k,j)$$
+
+Eğer i'den j'ye zaten bir geçiş varsa, yeni etiket onunla **birleşim** (∪) ile birleştirilir.
+
+**Ortak adımlar:**
+
+1. Yeni bir başlangıç durumu **S** ve yeni bir son durum **F** ekle:
+   S --ε--> q1 ve q2 --ε--> F. Böylece S'ye hiç geçiş gelmez, F'den hiç geçiş çıkmaz.
+2. Ara durumları tek tek ele (önce q1, sonra q2).
+3. Geriye kalan S → F geçişinin etiketi, aranan düzenli ifadedir.
+
+Aşağıdaki tüm örneklerde alfabe Σ = {a, b}, başlangıç durumu **q1**, kabul durumu **q2**'dir.
+Örnekler basitten karmaşığa doğru sıralanmıştır.
 
 
 {{< include content/boso-to-regex-ornekler.qmd >}}
