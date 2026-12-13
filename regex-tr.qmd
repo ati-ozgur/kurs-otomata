@@ -378,3 +378,8 @@ flowchart LR
 
 
 {{< include content/boso-to-regex-ornekler.qmd >}}
+
+{{< include content/regex-identities-tr.md >}}
+
+
+
