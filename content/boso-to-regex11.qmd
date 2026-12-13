@@ -1,0 +1,88 @@
+## Mermaid diyagramı
+
+```mermaid
+flowchart LR
+    start(( )) --> q1(((q1)))
+    q1 -- a --> q2((q2))
+    q2 -- b --> q1
+    q1 -- b --> q3((q3))
+    q3 -- a --> q1
+    q2 -- a --> q4((q4))
+    q3 -- b --> q4
+    q4 -- "a,b" --> q4
+```
+
+**Geçişler:** q1 –a→ q2, q2 –b→ q1, q1 –b→ q3, q3 –a→ q1, q2 –a→ q4, q3 –b→ q4, q4 –a,b→ q4.
+
+q1 hem başlangıç hem kabul durumu.
+
+**Önemli gözlem:** q4 bir tuzak (dead) durumu. q4'ten kabul durumuna dönüş yolu yok, yani regex'e hiçbir katkısı olmaz.
+
+---
+
+## Yöntem 1: Durum eleme (State Elimination)
+
+Yeni bir başlangıç S ekliyoruz (S –ε→ q1) ve yeni bir kabul durumu F ekliyoruz (q1 –ε→ F).
+
+**q4'ü ele:** q4'ten F'ye yol olmadığı için q4 ve ona giden bütün oklar silinir.
+
+**q2'yi ele:** q1 → q2 → q1 yolu `ab` okur ve q1'de döngü olur.
+
+**q3'ü ele:** q1 → q3 → q1 yolu `ba` okur ve q1'de ikinci bir döngü olur. q1'in döngüsü artık `ab + ba`.
+
+**q1'i ele:**
+
+S → F: **`(ab + ba)*`**
+
+---
+
+## Yöntem 2: Arden teoremi
+
+Arden teoremi: R = Q + RP ise R = QP*. Her durum için, o duruma gelen geçişlerden denklem yazıyoruz:
+
+```
+q1 = ε + q2·b + q3·a
+q2 = q1·a
+q3 = q1·b
+q4 = q2·a + q3·b + q4·(a+b)
+```
+
+q4 kabul durumu değil ve diğer durumların denklemlerinde yer almıyor, bu yüzden onu çözmemize gerek yok.
+
+**q2 ve q3'ü q1 denkleminde yerine koy:**
+q1 = ε + q1·ab + q1·ba = ε + q1·(ab + ba)
+
+Arden'den **q1 = (ab + ba)\***.
+
+Kabul durumu q1 olduğu için regex budur.
+
+---
+
+## Yöntem 3: Doğrudan DFA analizi
+
+Bu otomat aslında zaten bir **DFA**: her durumdan her sembol için tam olarak bir geçiş var. Bu yüzden alt küme yapısına gerek yok, otomatı doğrudan okuyabiliriz.
+
+| Durum | a | b |
+|---|---|---|
+| →\*q1 | q2 | q3 |
+| q2 | q4 | q1 |
+| q3 | q1 | q4 |
+| q4 (tuzak) | q4 | q4 |
+
+**Okuma:**
+- q1'den çıkınca iki sembol sonra ya q1'e döneriz ya da tuzağa düşeriz.
+- q1'e dönmenin yolları sadece `ab` (q2 üzerinden) ve `ba` (q3 üzerinden).
+- `aa` veya `bb` okunursa q4'e düşülür ve string asla kabul edilmez.
+- Yani string, `ab` ve `ba` bloklarının herhangi bir sırayla birleşimi olmalı.
+
+Sonuç: **`(ab + ba)*`**
+
+---
+
+## Sonuç
+
+**`(ab + ba)*`**
+
+Yani dil: **çift uzunluktaki ve 2'li bloklara bölündüğünde her bloğu `ab` ya da `ba` olan stringler.** Bunun bir sonucu olarak her blokta bir `a` ve bir `b` bulunur.
+
+**Kontrol:** `ε, ab, ba, abba, baab, abab` kabul edilir. `a, aa, bb, aba, aabb` reddedilir.
