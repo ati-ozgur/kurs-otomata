@@ -10,36 +10,11 @@
 {{< include content/boso-to-regex04.qmd >}}
 
 
+{{< include content/boso-to-regex05.qmd >}}
 
+{{< include content/boso-to-regex06.qmd >}}
 
-
-
-
-
-### Örnek: 
-
-```{mermaid}
-flowchart LR
-    start(( )) --> q1((q1))
-    q1 -- a --> q1
-    q1 -- b --> q2(((q2)))
-    q2 -- b --> q1
-```
-
-**Adım 1:** S ve F'yi ekle: S --ε--> q1 ve q2 --ε--> F.
-
-**Adım 2:** q1'i ele. q1'in a ile döngüsü var, bu yüzden ortadaki terim a*'dır:
-
-- S → q1 → q2 yolu S --a\*b--> q2 olur
-- q2 → q1 → q2 yolu q2 --ba\*b--> q2 olur; bu yeni bir döngüdür
-
-**Adım 3:** q2'yi ele. Döngüsü artık ba\*b'dir:
-
-- S → q2 → F yolu S --a\*b(ba\*b)\*--> F olur
-
-**Sonuç:** `a*b(ba*b)*`
-
-**Kontrol:** "b", "ab", "bbb" ve "abbab" kabul edilir; "bb" ve "a" reddedilir, çünkü q1'de biterler.
+{{< include content/boso-to-regex07.qmd >}}
 
 
 
