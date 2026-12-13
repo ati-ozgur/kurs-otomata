@@ -14,34 +14,6 @@
 
 
 
-### Örnek:
-
-```{mermaid}
-flowchart LR
-    start(( )) --> q1((q1))
-    q1 -- a --> q2(((q2)))
-    q2 -- b --> q1
-```
-
-**Adım 1:** S ve F'yi ekle: S --ε--> q1 ve q2 --ε--> F.
-
-**Adım 2:** q1'i ele. q1'in döngüsü yok:
-
-- S → q1 → q2 yolu S --a--> q2 olur
-- q2 → q1 → q2 yolu q2 --ba--> q2 olur; bu yeni bir döngüdür
-
-**Adım 3:** q2'yi ele. Döngüsü ba'dır:
-
-- S → q2 → F yolu S --a(ba)\*--> F olur
-
-**Sonuç:** `a(ba)*`
-
-**Anlamı:** a ve b sırayla gelir; dizgi a ile başlar ve a ile biter.
-"a", "aba" ve "ababa" kabul edilir; "ab", "aa" ve boş dizgi reddedilir.
-
-> Aynı dil `(ab)*a` olarak da yazılabilir.
-
-
 
 
 ### Örnek: 
