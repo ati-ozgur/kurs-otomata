@@ -1,0 +1,28 @@
+### Örnek: 
+
+Bu kez döngü kabul durumunda:
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q1((q1))
+    q1 -- a --> q2(((q2)))
+    q2 -- b --> q2
+```
+
+**Adım 1:** S ve F'yi ekle: S --ε--> q1 ve q2 --ε--> F.
+
+**Adım 2:** q1'i ele. q1'in döngüsü yok:
+
+- S → q1 → q2 yolu S --a--> q2 olur
+
+**Adım 3:** q2'yi ele. q2'nin b ile döngüsü var, bu yüzden ortadaki terim b*'dır:
+
+- S → q2 → F yolu S --ab\*--> F olur
+
+**Sonuç:** `ab*`
+
+**Anlamı:** tek bir a, ardından istenen sayıda b.
+"a", "ab" ve "abbb" kabul edilir; "b" ve "aba" reddedilir.
+
+> Örnek 1 ile karşılaştırın: orada döngü oktan **önce** geldiği için `a*b` elde edildi.
+> Burada döngü oktan **sonra** geldiği için `ab*` elde edildi.
