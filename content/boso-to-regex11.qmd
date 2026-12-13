@@ -1,4 +1,6 @@
-## Mermaid diyagramı
+### Örnek:
+
+ Mermaid diyagramı
 
 ```mermaid
 flowchart LR
@@ -18,9 +20,9 @@ q1 hem başlangıç hem kabul durumu.
 
 **Önemli gözlem:** q4 bir tuzak (dead) durumu. q4'ten kabul durumuna dönüş yolu yok, yani regex'e hiçbir katkısı olmaz.
 
----
 
-## Yöntem 1: Durum eleme (State Elimination)
+
+Yöntem 1: Durum eleme (State Elimination)
 
 Yeni bir başlangıç S ekliyoruz (S –ε→ q1) ve yeni bir kabul durumu F ekliyoruz (q1 –ε→ F).
 
@@ -36,7 +38,7 @@ S → F: **`(ab + ba)*`**
 
 ---
 
-## Yöntem 2: Arden teoremi
+Yöntem 2: Arden teoremi
 
 Arden teoremi: R = Q + RP ise R = QP*. Her durum için, o duruma gelen geçişlerden denklem yazıyoruz:
 
@@ -56,9 +58,8 @@ Arden'den **q1 = (ab + ba)\***.
 
 Kabul durumu q1 olduğu için regex budur.
 
----
 
-## Yöntem 3: Doğrudan DFA analizi
+Yöntem 3: Doğrudan DFA analizi
 
 Bu otomat aslında zaten bir **DFA**: her durumdan her sembol için tam olarak bir geçiş var. Bu yüzden alt küme yapısına gerek yok, otomatı doğrudan okuyabiliriz.
 
@@ -77,9 +78,9 @@ Bu otomat aslında zaten bir **DFA**: her durumdan her sembol için tam olarak b
 
 Sonuç: **`(ab + ba)*`**
 
----
 
-## Sonuç
+
+Sonuç
 
 **`(ab + ba)*`**
 
