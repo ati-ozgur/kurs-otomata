@@ -19,50 +19,8 @@
 {{< include content/boso-to-regex08.qmd >}}
 
 
+{{< include content/boso-to-regex09.qmd >}}
 
-### Örnek: 
-
-```{mermaid}
-flowchart LR
-    start(( )) --> q0(((q0)))
-    q0 -- ε --> u((u))
-    u -- ε --> p1((p1))
-    u -- ε --> r1((r1))
-    p1 -- a --> p2((p2))
-    p2 -- ε --> p3((p3))
-    p3 -- b --> p4(((p4)))
-    r1 -- a --> r2(((r2)))
-    p4 -- ε --> u
-    r2 -- ε --> u
-```
-
-- `q0`: yıldız için yeni başlangıç (kabul)
-- `u`: birleşim için yeni başlangıç
-- Üst kol: `ab` · Alt kol: `a`
-- Kabul durumlarından `u`'ya geri ε-geçişleri
-
-**Sonuç:** `(a + ab)*`
-
-Aynı dil şu şekillerde de yazılabilir: `(a(ε + b))*` veya `(ab?)*`.
-
-**Nasıl çıkardım:**
-
-Çözüm 1: **Kabul durumlarına bakma.**
-   - q0 kabul ediyor, yani boş string ε dilde.
-   - r2 ve p4 kabul ediyor. Bunlara ancak bir döngü tamamlanırken varılır. Yani string, bir veya daha fazla `a` ya da `ab` bloğunun birleşimiyse kabul edilir.
-   - u kabul etmiyor. Ama u'ya yalnızca ε ile ya da tamamlanmış bir döngüden sonra gelinir. Bu durumlarda string zaten q0, r2 veya p4'te kabul edilmiş olur. O yüzden u'nun kabul etmemesi dili değiştirmiyor.
-
-
-Çözüm 2:  **Döngüleri sadeleştirme.** u durumundan iki döngü çıkıyor ve ikisi de u'ya geri dönüyor:
-   - Üst yol: u →ε p1 →a p2 →ε p3 →b p4 →ε u. Bu döngü **ab** okur.
-   - Orta yol: u →ε r1 →a r2 →ε u. Bu döngü **a** okur.
-
-   Ara durumları (p1, p2, p3, r1) eleyince u üzerinde `a + ab` etiketli bir self-loop kalır.
-
-
-Çözüm 3Ç **Birleştirme.** ε ∪ (a + ab)⁺ = **(a + ab)\***
-
-**Kontrol:** `ε, a, ab, aa, aab, aba, abab` kabul edilir. `b, ba, abb, bb` reddedilir. Sözle anlatırsak: {a, b} üzerinde, her `b`'nin hemen önünde bir `a` olduğu stringler.
 
 
 
