@@ -1,4 +1,4 @@
-### Örnek:
+## Örnek:
 
 
 Aynı dili tanıyan en küçük BSO:

@@ -1,27 +1,27 @@
-## Örnekler: BOSO'dan Düzenli İfadeye (Regex) Dönüşüm 
+# Örnekler: BOSO'dan Düzenli İfadeye (Regex) Dönüşüm 
 
-{{< include content/boso-to-regex01.qmd >}}
+{{< include /content/boso-to-regex01.qmd >}}
 
-{{< include content/boso-to-regex02.qmd >}}
-
-
-{{< include content/boso-to-regex03.qmd >}}
-
-{{< include content/boso-to-regex04.qmd >}}
+{{< include /content/boso-to-regex02.qmd >}}
 
 
-{{< include content/boso-to-regex05.qmd >}}
+{{< include /content/boso-to-regex03.qmd >}}
 
-{{< include content/boso-to-regex06.qmd >}}
-
-{{< include content/boso-to-regex07.qmd >}}
-
-{{< include content/boso-to-regex08.qmd >}}
+{{< include /content/boso-to-regex04.qmd >}}
 
 
-{{< include content/boso-to-regex09.qmd >}}
+{{< include /content/boso-to-regex05.qmd >}}
+
+{{< include /content/boso-to-regex06.qmd >}}
+
+{{< include /content/boso-to-regex07.qmd >}}
+
+{{< include /content/boso-to-regex08.qmd >}}
 
 
-{{< include content/boso-to-regex10.qmd >}}
+{{< include /content/boso-to-regex09.qmd >}}
 
-{{< include content/boso-to-regex11.qmd >}}
+
+{{< include /content/boso-to-regex10.qmd >}}
+
+{{< include /content/boso-to-regex11.qmd >}}

@@ -18,6 +18,7 @@ book:
     - enfa-to-nfa-tr.qmd
     - regular-languages-tr.qmd
     - regex-tr.qmd
+    - content/boso-to-regex-ornekler.qmd
     - summary.qmd
     - references.qmd
 

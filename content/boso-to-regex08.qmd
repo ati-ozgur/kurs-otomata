@@ -1,4 +1,4 @@
-### Örnek: 
+## Örnek: 
 
 Bir önceki örneğe q2 üzerinde a döngüsü eklenmiş hali:
 

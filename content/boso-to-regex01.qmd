@@ -1,4 +1,4 @@
-### Örnek:
+## Örnek:
 
 En basit örnek: yalnızca q1 --a--> q2 geçişi var.
 
