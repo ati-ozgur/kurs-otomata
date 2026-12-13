@@ -16,42 +16,9 @@
 
 {{< include content/boso-to-regex07.qmd >}}
 
+{{< include content/boso-to-regex08.qmd >}}
 
 
-### Örnek: 
-
-Bir önceki örneğe q2 üzerinde a döngüsü eklenmiş hali:
-
-```{mermaid}
-flowchart LR
-    start(( )) --> q1((q1))
-    q1 -- a --> q1
-    q1 -- b --> q2(((q2)))
-    q2 -- a --> q2
-    q2 -- b --> q1
-```
-
-**Adım 1:** S ve F'yi ekle: S --ε--> q1 ve q2 --ε--> F.
-Artık S'ye hiç geçiş gelmez, F'den hiç geçiş çıkmaz.
-
-**Adım 2:** q1'i ele. q1'den geçen her yol *giriş → (q1 döngüsü)\* → çıkış* biçimindedir:
-
-- S → q1 → q2 yolu S --a\*b--> q2 olur
-- q2 → q1 → q2 yolu q2 --ba\*b--> q2 olur ve q2'nin mevcut a döngüsüyle birleşir
-
-q2'nin döngüsü artık (a ∪ ba\*b)'dir.
-
-**Adım 3:** q2'yi ele. S → (q2 döngüsü)\* → F:
-
-- S --a\*b(a ∪ ba\*b)\*--> F
-
-**Sonuç:** `a*b(a ∪ ba*b)*`
-
-**Kontrol:** "b", "aab" ve "bbb" kabul edilir.
-"ab" + "bab" = "abbab" de kabul edilir: q2'den çıkar, q1'e gider, a ile döner ve q2'ye geri gelir.
-"a" ve "bb" reddedilir, çünkü q1'de biterler.
-
-> Örnek 5 ile tek fark: q2'nin a döngüsü olduğu için q2'nin döngü etiketine `a ∪` kısmı eklenir.
 
 ### Örnek: 
 
