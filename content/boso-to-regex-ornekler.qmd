@@ -20,6 +20,7 @@ Eğer i'den j'ye zaten bir geçiş varsa, yeni etiket onunla **birleşim** (∪)
 Aşağıdaki tüm örneklerde alfabe Σ = {a, b}, başlangıç durumu **q1**, kabul durumu **q2**'dir.
 Örnekler basitten karmaşığa doğru sıralanmıştır.
 
+## Örnekler: BOSO'dan Düzenli İfadeye (Regex) Dönüşüm 
 
 ### Örnek:
 
@@ -318,3 +319,4 @@ Aynı dil şu şekillerde de yazılabilir: `(a(ε + b))*` veya `(ab?)*`.
 
 
 
+{{< include content/boso-to-regex10.qmd >}}

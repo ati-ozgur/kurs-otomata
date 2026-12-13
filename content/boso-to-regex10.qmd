@@ -1,0 +1,35 @@
+
+### Örnek
+
+ Mermaid diyagramı (NFA)
+
+```{mermaid}
+flowchart LR
+    start(( )) --> q1((q1))
+    q1 -- a --> q1
+    q1 -- a --> q2((q2))
+    q2 -- b --> q1
+    q2 -- b --> q2
+    q2 -- a --> q3(((q3)))
+    q3 -- b --> q2
+```
+
+**Geçişler:** q1 –a→ q1, q1 –a→ q2, q2 –b→ q1, q2 –b→ q2, q2 –a→ q3, q3 –b→ q2. Başlangıç q1, kabul durumu q3.
+
+
+**Çözüm:** Durum eleme 
+
+Yeni bir başlangıç S ekliyoruz (S –ε→ q1) ve yeni bir kabul durumu F ekliyoruz (q3 –ε→ F).
+
+**q3'ü ele:**
+- q2 → q3 → q2 yolu `ab` okur ve q2'de döngü olur. q2'nin döngüsü artık `b + ab`.
+- q2 → q3 → F yolu `a` okur. Böylece q2 –a→ F.
+
+**q2'yi ele:**
+- q1 → q2 → q1 yolu `a(b+ab)*b` okur ve q1'de döngü olur. q1'in döngüsü artık `a + a(b+ab)*b`.
+- q1 → q2 → F yolu `a(b+ab)*a` okur.
+
+**q1'i ele:**
+
+S → F: **`(a + a(b+ab)*b)* · a(b+ab)* · a`**
+
