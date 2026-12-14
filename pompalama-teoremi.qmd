@@ -1,0 +1,774 @@
+# Pompalama Teoremi (Pumping Lemma), Düzenli Diller için
+
+Taslak versiyon Emre Sermutlu 
+- [Pumping Lemma - I (Pompalama Önsavı - I, Konu Anlatımı)](https://www.youtube.com/watch?v=KxYNPg3pqBs)
+- [Pumping Lemma - II (Pompalama Önsavı, Konu Anlatımı)](https://www.youtube.com/watch?v=yJtKyI3EOWI)
+
+vidyolarından hazırlanmıştır.
+
+
+
+
+
+## Teoremin İfadesi
+
+*Terim:* **Lemma**, başka bir teoremi ispatlamak için kullanılan yardımcı teorem demektir. Türkçesi **ön sav**dır, yani "pumping lemma" = **pompalama ön savı**. Adı tarihsel nedenlerden gelir. Mantıksal yapısı bakımından tam bir teoremdir, "pompalama teoremi" demek de doğrudur.
+
+*Bağlam:* Şimdiye kadar DFA, NFA ve düzenli ifadelerin birbirine denk olduğunu gördük. Bunlardan biriyle ifade edilebilen dillere **düzenli dil** denir. Ancak 0ⁿ1ⁿ, eşit sayıda 0 ve 1 içeren dizgiler ya da asal sayıda 1 içeren dizgiler gibi basit görünen diller düzenli değildir. Bunu "olası bütün makineleri denemek" yoluyla ispatlamak imkânsızdır. Bu yüzden pompalama teoremini kullanırız.
+
+L düzenli (regular) bir dil ise, öyle bir pozitif p tam sayısı (**pompalama uzunluğu**) vardır ki, L'deki uzunluğu en az p olan her s dizgisi **s = xyz** biçiminde üç parçaya ayrılabilir ve:
+
+1. Her i ≥ 0 için **xyⁱz ∈ L**
+2. **|y| ≥ 1** (y boş olamaz)
+3. **|xy| ≤ p** (x ile y, dizginin ilk p karakteri içinde kalır)
+
+
+
+**Koşulların döngü açısından anlamı (bkz. Bölüm 7–10):**
+
+| Koşul | Döngü yorumu |
+|---|---|
+| 1) xyⁱz ∈ L | Döngü 0, 1, 2, … kez dolaşılsa da kabul durumuna varılır |
+| 2) \|y\| ≥ 1 | Döngü en az bir karakter okur (boş tur olmaz) |
+| 3) \|xy\| ≤ p | İlk tekrar eden durum ilk p adım içinde ortaya çıkar (p = durum sayısı) |
+
+**Kısaca:** Düzenli bir dildeki yeterince uzun her dizginin ortasında, istediğimiz kadar tekrar edilebilen (veya hiç kullanılmayabilen) bir parça (y) vardır. Bu işleme **pompalama** denir.
+
+## Sezgi: Neden Doğru?
+
+- L düzenli ise onu tanıyan, p durumlu bir DFA vardır.
+- Uzunluğu ≥ p olan bir dizgi okunurken DFA en az p+1 durumdan geçer.
+- **Güvercin yuvası ilkesi:** p durum olduğuna göre ilk p adım içinde bir durum mutlaka tekrar eder, yani bir **döngü** oluşur.
+- x: döngüye gelene kadar okunan kısım
+- y: döngüyü bir kez dolaşan kısım (en az bir karakter, bu yüzden |y| ≥ 1)
+- z: geri kalan kısım
+- Döngü 0, 1, 2, … kez dolaşılabilir ve makine yine aynı kabul durumuna ulaşır, dolayısıyla xyⁱz ∈ L olur.
+- Döngü ilk p karakter içinde bulunduğu için |xy| ≤ p sağlanır.
+
+- *Not:* Aynı akıl yürütme NFA için de geçerlidir. 
+Derste örnekler NFA üzerinden verilmiştir: kabul eden **bir** hesaplama yolunu izleyip o yoldaki tekrar eden durumu kullanırız.
+
+## Nasıl Kullanılır? (Düzensizlik İspatı)
+
+Teorem "düzenli ⇒ pompalanabilir" der. Biz **karşıt tersini** kullanırız: *pompalanamıyorsa ⇒ düzenli değildir.*
+
+**Olmayana ergi şablonu:**
+1. L'nin düzenli olduğunu varsay. O hâlde bir p pompalama uzunluğu vardır.
+2. L'den, **p'ye bağlı** ve |s| ≥ p olan bir s dizgisi **seç** (s'yi sen seçersin).
+3. s = xyz biçimindeki, (2) ve (3) koşullarını sağlayan **her** bölünmeyi düşün (bölünmeyi sen seçemezsin!).
+4. Her bölünme için xyⁱz ∉ L olacak şekilde **bir i bul**.
+5. Çelişki ⇒ L düzenli değildir.
+
+**Oyun bakışı:** Rakip p'yi seçer → Sen s'yi seçersin → Rakip x, y, z bölünmesini seçer → Sen i'yi seçersin. Her durumda kazanabiliyorsan (xyⁱz ∉ L), L düzenli değildir.
+
+**Klasik örnek:** $\sqrt{2}$ rasyonel değildir.
+
+
+## Örnekler
+
+### Örnek 1: L = { aⁿbⁿ | n ≥ 0 }
+- L'nin düzenli olduğunu varsay; p pompalama uzunluğu olsun.
+- s = aᵖbᵖ seç (|s| = 2p ≥ p).
+- |xy| ≤ p olduğundan x ve y yalnızca a'lardan oluşur, yani y = aᵏ (k ≥ 1).
+- i = 2 al: xy²z = aᵖ⁺ᵏbᵖ olur. a sayısı b sayısından fazla olduğu için ∉ L.
+- Çelişki ⇒ L düzenli değil. ∎
+
+### Örnek 2: L = { ww | w ∈ {0,1}* }
+- s = 0ᵖ1 0ᵖ1 seç.
+- |xy| ≤ p ⇒ y = 0ᵏ, ilk 0 bloğunun içindedir.
+- i = 2: 0ᵖ⁺ᵏ1 0ᵖ1, iki yarısı birbirine eşit olacak şekilde ayrılamaz ⇒ ∉ L. ∎
+- Not: s = 0ᵖ0ᵖ seçmek **işe yaramaz**, çünkü pompalanabilir (y = 00 seçilirse sonuç hep ww biçiminde kalır). İyi bir s seçimi önemlidir.
+
+### Örnek 3 (aşağı pompalama, i = 0): L = { 0ⁱ1ʲ | i > j }
+- s = 0ᵖ⁺¹1ᵖ seç.
+- y = 0ᵏ (k ≥ 1).
+- Yukarı pompalamak işe yaramaz (0'lar zaten daha fazla). **i = 0** al: 0ᵖ⁺¹⁻ᵏ1ᵖ, burada p+1−k ≤ p olur ⇒ ∉ L. ∎
+
+## 5. Sık Yapılan Hatalar
+- ❌ p'ye belirli bir sayı vermek (ör. "p = 5 olsun"). p keyfidir, ispat her p için geçerli olmalıdır.
+- ❌ x, y, z bölünmesini kendin seçmek. Koşulları sağlayan **tüm** bölünmeleri ele almalısın.
+- ❌ |xy| ≤ p koşulunu kullanmamak. Bu koşul genellikle incelenecek vaka (case) sayısını azaltan anahtardır 
+- ❌ Teoremi düzenliliği **kanıtlamak** için kullanmak. Teorem yalnızca gerekli koşuldur, yeterli değildir. Düzensiz olduğu hâlde pompalanabilen diller vardır. Düzenliliği göstermek için DFA/NFA/düzenli ifade kurulur.
+- ❌ |s| ≥ p koşulunu unutmak veya s ∈ L olduğunu kontrol etmemek.
+
+## Özet Tablo
+
+| Adım | Kim seçer? | Ne seçilir? |
+|---|---|---|
+| 1 | Rakip | p |
+| 2 | Sen | s ∈ L, \|s\| ≥ p |
+| 3 | Rakip | x, y, z (\|y\| ≥ 1, \|xy\| ≤ p) |
+| 4 | Sen | i (xyⁱz ∉ L olacak şekilde) |
+
+## Arka Plan: Döngü Fikri (Sonlu Durum, Sonsuz Dizgi)
+
+### Slaytın çevirisi
+
+> Bir NFA'nın sonlu sayıda durumu vardır, ancak sonsuz sayıda dizgiyi, ya da buna denk olarak keyfi uzunlukta dizgileri kabul edebilir.
+>
+> Bu, **döngü** (looping) sayesinde mümkündür.
+>
+> **Döngüsüz:** (aşağıdaki diyagram)
+
+### Döngüsüz NFA diyagramı
+
+```{mermaid}
+flowchart LR
+    start[" "] --> A((q0))
+    A -->|0| B((q1'))
+    A -->|1| C((q3))
+    B -->|0| D(((q2)))
+    B -->|1| E(((q4)))
+    C -->|1| E
+    style start fill:none,stroke:none
+```
+
+- Başlangıç durumu: q1. Kabul durumları (çift daire): q2 ve q4.
+
+
+
+- *Terim:* Dizgiler **sonsuz uzun** değil, **sınırsız uzun** olabilir. Her dizgi sonlu uzunluktadır, ama uzunluğa bir üst sınır (100, 1000, …) konmaz.
+
+### Yorum
+
+- Bu makinenin kabul ettiği dizgiler yalnızca şunlardır: **00** (q1 → q1' → q2), **01** (q1 → q1' → q4) ve **11** (q1 → q3 → q4).
+- Döngü olmadığı için her yol en fazla 2 adım sürer. Dolayısıyla dil **sonludur**: L = {00, 01, 11}.
+- Sonsuz bir dili (keyfi uzunlukta dizgileri) tanıyabilmek için makinenin bir durumu **tekrar ziyaret edebilmesi**, yani bir döngü içermesi gerekir.
+- Pompalama teoreminin özü de budur. Durum sayısından (p) uzun bir dizgi okunurken bir durum mutlaka tekrar eder. Bu döngüye karşılık gelen parça **y**'dir ve döngü istendiği kadar dolaşılabildiği için y pompalanabilir.
+
+
+### Döngülü NFA diyagramı
+
+
+
+```{mermaid}
+flowchart LR
+    start[" "] --> A((q0))
+    A -->|0| B((q1'))
+    B -->|1| B
+    A -->|1| C((q3))
+    B -->|0| D(((q2)))
+    C -->|1| E(((q4)))
+    style start fill:none,stroke:none
+```
+
+**Döngüsüz versiyona göre farklar:**
+- q1' durumuna **1 ile kendine dönen bir döngü** eklenmiştir.
+- q1' → q4 (1) geçişi bu versiyonda **yoktur**.
+
+### Yorum
+- Kabul edilen dizgiler şunlardır:
+  - q2 yolu: 0, ardından istendiği kadar 1, ardından 0, yani **01\*0**. Örnekler: 00, 010, 0110, 01110, …
+  - q4 yolu: yalnızca **11**.
+- Dil: **L = 01\*0 ∪ {11}**. Bu dil **sınırsızdır**, çünkü makinenin yalnızca 5 durumu olduğu hâlde keyfi uzunlukta dizgileri kabul eder.
+- **Pompalamayla bağlantı:** s = 0 1ᵏ 0 (k ≥ 1) dizgisini x = 0, y = 1, z = 1ᵏ⁻¹0 olarak bölelim. Burada y, q1' üzerindeki döngünün bir turudur. xyⁱz = 0 1ᵏ⁻¹⁺ⁱ 0 her i ≥ 0 için yine L'dedir. i = 0 döngüyü atlamak, i = 2 ise döngüyü bir kez fazla dolaşmak demektir.
+
+### Döngülü NFA diyagramı: 2. örnek (çok durumlu döngü)
+
+Slayt metni yine aynıdır. Bu sefer döngü tek bir durumda değil, **üç durumdan geçen bir çevrimdir**.
+
+```{mermaid}
+flowchart LR
+    start[" "] --> A((q1))
+    A -->|0| B((q1'))
+    B -->|0| D(((q2)))
+    B -->|0| C((q3))
+    C -->|1| A
+    C -->|1| E(((q4)))
+    style start fill:none,stroke:none
+```
+
+**Önceki diyagramlardan farklar:**
+- q1 → q3 (1) geçişi kaldırılmış. Onun yerine **q3 → q1 (1)** geçişi gelmiş.
+- **q1' → q3 (0)** geçişi eklenmiş.
+- Döngü: q1 →0→ q1' →0→ q3 →1→ q1. Bu döngünün bir turu **001** okur.
+- Makine **nondeterministiktir**. q1' durumunda 0 okununca hem q2'ye hem q3'e gidilebilir. q3 durumunda 1 okununca da hem q1'e hem q4'e gidilebilir.
+
+
+- Döngü istendiği kadar dolaşıldıktan sonra iki çıkış vardır:
+  - q2 ile bitirmek: (001)\* ardından **00**
+  - q4 ile bitirmek: (001)\* ardından **001**
+- Dil: **L = (001)\*(00 ∪ 001) = (001)\*00(ε ∪ 1)**. Örnekler: 00, 001, 00100, 001001, 00100100, …
+- Bu dil de sonsuzdur.
+- **Pompalamayla bağlantı:** Bu örnekte y tek karakter değil, döngünün tamamıdır: **y = 001** (|y| = 3). Örneğin s = 001 00 dizgisini x = ε, y = 001, z = 00 olarak bölelim. xyⁱz = (001)ⁱ00 her i ≥ 0 için L'dedir. Bu örnek, y'nin uzunluğunun döngünün uzunluğuna eşit olduğunu ve en fazla durum sayısı kadar olabileceğini gösterir (|xy| ≤ p).
+
+## Döngü Olan Makinede Her Hesaplama Döngüye Girmez
+
+
+> Bir makinede döngü bulunsa bile, kabul edilen bir dizginin hesaplaması döngüye girebilir de girmeyebilir de:
+>
+> **00, 11, 100** döngüye girmeden kabul edilir. **0000, 11111, 10000** döngüye girerek kabul edilir. (Döngüye girmek, aynı duruma birden fazla kez girmek demektir.)
+>
+> **🔴 Kabul edilen bir dizginin uzunluğu durum sayısını aşıyorsa, hesaplama döngüye girmek zorundadır.**
+
+### NFA diyagramı
+
+```{mermaid}
+flowchart LR
+    start[" "] --> A((q1))
+    A -->|0| B((q1'))
+    B -->|0| A
+    B -->|0| D(((q2)))
+    A -->|1| C((q3))
+    C -->|0| B
+    C -->|1| E(((q4)))
+    E -->|1| E
+    style start fill:none,stroke:none
+```
+
+- Döngüler:
+  - q1 → q1' → q1, "00" okur
+  - q1 → q3 → q1' → q1, "100" okur
+  - q4'te kendine dönen döngü, "1" okur
+- q1' durumunda 0 okununca hem q1'e hem q2'ye gidilebilir, yani makine nondeterministiktir.
+
+### Hesaplama izleri
+
+| Dizgi | Yol | Döngü var mı? |
+|---|---|---|
+| 00 | q1 → q1' → q2 | Hayır |
+| 11 | q1 → q3 → q4 | Hayır |
+| 100 | q1 → q3 → q1' → q2 | Hayır |
+| 0000 | q1 → q1' → **q1** → **q1'** → q2 | Evet (q1 ve q1' tekrar) |
+| 11111 | q1 → q3 → q4 → **q4** → **q4** → **q4** | Evet (q4 tekrar) |
+| 10000 | q1 → q3 → q1' → q1 → **q1'** → q2 | Evet (q1' tekrar) |
+
+**Dil (ek bilgi):** L = (00 ∪ 100)\*(00 ∪ 100 ∪ 11 1\*)
+
+### Pompalamayla bağlantı
+
+- **Kısa** dizgiler (00, 11, 100) döngüye girmeden kabul edilebilir, dolayısıyla pompalanacak bir y parçaları olmayabilir.
+- Pompalama teoreminin yalnızca **|s| ≥ p** olan dizgiler için konuşmasının nedeni budur. Dizgi durum sayısından uzunsa, güvercin yuvası ilkesine göre bir durum mutlaka tekrar eder ve hesaplama **zorunlu olarak** döngüye girer.
+- Bu makinede 5 durum var. 5 veya daha uzun her kabul edilen dizgi (ör. 11111, 10000) mutlaka bir döngü kullanır.
+
+### Kırmızı kuralın gerekçesi
+
+- n uzunluğundaki bir dizgi okunurken makine başlangıç durumu dahil **n + 1** durumdan geçer.
+- Makinenin k durumu varsa ve n + 1 > k ise (yani n ≥ k), güvercin yuvası ilkesine göre en az bir durum **iki kez** ziyaret edilir. Bu da bir döngü demektir.
+
+- dizgi uzunluğı durum sayısını aşarsa, (n > k) ifadesi bu nedenle kesinlikle doğrudur. Aslında n = k olması bile yeterlidir.
+
+- 5 durumlu bir makine, 4 uzunluğundaki bir dizgiyi döngüsüz kabul edebilir. Ancak 5 uzunluğundaki bir dizgiyi döngüsüz kabul **edemez**. 
+Başlangıç durumundan çıkıp her adımda yeni bir duruma gidilirse en fazla 4 adım atılabilir. 5. adımda daha önce uğranan bir duruma mutlaka girilir.
+
+- "Makinemde 10 durum var, 20 sembollü bir dizgiyi kabul etti" bilgisi verildiğinde, makineyi görmeden bile hesaplamanın en az bir kez döngüye girdiği **kesin** olarak söylenebilir. Ayrıca döngüye ilk 10 adım içinde girilmiş olmalıdır. "15.–17. sembollerde döngüye girdim" denemez. Bu, 3. koşulun (|xy| ≤ p) sezgisel karşılığıdır.
+
+- **Pompalama teoremine köprü:** p = durum sayısı alınırsa, |s| ≥ p olan her kabul edilen s'nin hesaplaması döngüye girer. Döngüde okunan parça y, döngüden önceki kısım x, sonrası z olur. Tekrar eden ilk durum ilk p adım içinde bulunduğu için de |xy| ≤ p sağlanır.
+
+## Pompalama Nedir?
+
+
+> Kabul edilen bir dizginin hesaplaması döngüye giriyorsa, döngüye karşılık gelen bölümü **kopyalayıp yapıştırarak** keyfi uzunlukta dizgiler üretebiliriz.
+>
+> Bu işleme **pompalama** (pumping) denir.
+>
+> - **abb**: Pompalayamayız.
+> - **abcb**: Yukarı pompalayabiliriz: abccb, abcccb, abccccb, …
+
+
+
+### NFA diyagramı
+
+```{mermaid}
+flowchart LR
+    start[" "] --> A((q1))
+    A -->|a| B((q2))
+    B -->|b| C((q3))
+    C -->|c| C
+    C -->|b| D(((q4)))
+    style start fill:none,stroke:none
+```
+
+Dil: **L = ab c\* b**
+
+### Açıklama
+| Dizgi | Yol | Döngü? | Pompalanabilir mi? |
+|---|---|---|---|
+| abb | q1 → q2 → q3 → q4 | Hayır | Hayır, kopyalanacak döngü yok |
+| abcb | q1 → q2 → q3 → **q3** → q4 | Evet (q3 tekrar) | Evet |
+
+- abcb için bölünme: **x = ab**, **y = c** (q3'teki döngü), **z = b**.
+- xyⁱz = ab cⁱ b:
+  - i = 0 → abb (**aşağı pompalama**: döngü silinir, sonuç yine L'de)
+  - i = 1 → abcb
+  - i = 2, 3, 4, … → abccb, abcccb, abccccb, … (**yukarı pompalama**)
+- Bu tam olarak pompalama teoreminin 1. koşuludur: *her i ≥ 0 için xyⁱz ∈ L*.
+- abb döngüye girmediği için pompalanamaz. Ama uzunluğu (3) durum sayısından (4) küçük olduğu için bu teoremle çelişmez. Teorem yalnızca |s| ≥ p olan dizgilerden söz eder.
+
+- Pozitif i **kopyala-yapıştır**, i = 0 ise **kes** (cut) anlamına gelir. Aşağı pompalamaya **pump down** denir.
+
+- Döngü birkaç kez dönülmüşse (ör. abcccb), y olarak 1, 2 veya 3 c birden seçilebilir. Hepsi kesilip yapıştırılabilir ve sonuç yine dilde kalır.
+
+-  Makine verilmese bile, "bir yerden kesilip yapıştırılabileceği" bilinir. Sadece **nereden** kesileceği görülemez. Teoremin gücü buradan gelir.
+
+## Pompalama: İki Durumlu Döngü Örneği
+
+
+
+### NFA diyagramı
+
+```{mermaid}
+flowchart LR
+    start[" "] --> A((q1))
+    A -->|a| B((q2))
+    B -->|b| C((q3))
+    C -->|c| B
+    C -->|a| D(((q4)))
+    style start fill:none,stroke:none
+```
+
+- Döngü: q2 →b→ q3 →c→ q2. Bir tur "bc" okur.
+- Dil: **L = a(bc)\*ba = ab(cb)\*a**
+
+
+> - **aba**: Pompalayamayız.
+> - **a(bc)ba**: Yukarı pompalayabiliriz: abcbcba, abcbcbcba, … Aşağı pompalayabiliriz: aba
+> - **ab(cb)a**: Benzer şekilde.
+> - **a(bc)bcba**: 
+
+*(Parantez içindeki kısım, pompalanan y parçasını gösterir.)*
+
+
+### Açıklama
+| Dizgi | Yol | Bölünme (x, y, z) | Sonuç |
+|---|---|---|---|
+| aba | q1 → q2 → q3 → q4 | (döngü yok) | Pompalanamaz |
+| a(bc)ba | q1 → q2 → q3 → **q2** → q3 → q4 | x = a, y = bc, z = ba | a(bc)ⁱba ∈ L |
+| ab(cb)a | q1 → q2 → q3 → q2 → **q3** → q4 | x = ab, y = cb, z = a | ab(cb)ⁱa ∈ L |
+
+- **a(bc)ba = abcba** için:
+  - i = 0 → aba (aşağı pompalama)
+  - i = 2, 3, … → abcbcba, abcbcbcba, … (yukarı pompalama)
+- **ab(cb)a** aynı dizgidir (abcba), ama döngü bu kez **q3'ten başlayıp q3'e dönen** tur olarak seçilmiştir (q3 →c→ q2 →b→ q3). Sonuçlar aynıdır, bu yüzden slaytta "benzer" denmiştir.
+
+### Önemli dersler
+- **Aynı dizgi için birden fazla geçerli bölünme olabilir.** Tekrar eden durum q2 de seçilebilir, q3 de. Hangisi seçilirse seçilsin y, döngünün bir turudur.
+- Döngü birden fazla kez dolaşılmışsa (ör. a(bc)bcba = abcbcba), **turlardan herhangi biri** y olarak seçilebilir. Pompalama teoremi ise y'nin **ilk p karakter içinde** olmasını ister (|xy| ≤ p). Bu yüzden ispatlarda genellikle ilk tekrar eden durum kullanılır.
+- y'nin uzunluğu döngünün uzunluğudur. Burada |y| = 2.
+
+## Pompalama Teoremi Neyi Söyler, Neyi Söylemez?
+
+> Pompalama teoremi düzenli diller hakkında konuşur.
+>
+> *(Diyagram: "Düzenli Diller" kümesi, "Pompalama teoremini sağlayan diller" kümesinin içindedir.)*
+>
+> Ama biz onu bir dilin **düzenli olmadığını** ispatlamak için kullanırız.
+> Bu tekniğe **Olmayana Ergi** (Proof by Contradiction, çelişkiyle ispat) denir.
+
+### Küme diyagramı
+
+```{mermaid}
+flowchart TB
+    subgraph P["Pompalama teoremini sağlayan diller"]
+        R["Düzenli diller"]
+        N["Pompalanabilen ama düzenli olmayan diller"]
+    end
+    D["Pompalanamayan diller ⇒ kesinlikle düzenli değil"]
+    style P stroke:#e53935,stroke-width:2px
+    style R stroke:#1e88e5,stroke-width:2px
+    style D stroke-dasharray: 5 5
+```
+
+### Mantık
+- Teorem: **Düzenli ⇒ pompalama teoremini sağlar.** (Mavi küme kırmızı kümenin içinde.)
+- Karşıt tersi (her zaman geçerli): **Pompalama teoremini sağlamıyor ⇒ düzenli değil.** (Kırmızı kümenin dışındaysa mavi kümenin de dışındadır.) ✅ Düzensizlik ispatlarında bunu kullanırız.
+- Tersi (**geçerli DEĞİL**): "Pompalama teoremini sağlıyor ⇒ düzenli." ❌ Kırmızı küme mavi kümeden büyüktür. Arada pompalanabilen ama düzenli olmayan diller vardır.
+  - Klasik örnek (Sipser): F = { aⁱbʲcᵏ | i, j, k ≥ 0 ve i = 1 ise j = k }. Bu dil düzenli değildir, ama p = 2 için pompalama teoreminin koşullarını sağlar.
+- Sonuç: Pompalama teoremi ile **düzenliliği ispatlayamayız**. Düzenliliği göstermek için DFA, NFA veya düzenli ifade kurulur.
+
+- Pompalanabilen ama düzenli olmayan diller "çok nadir ve biraz yapay" olsa da vardır. Teoremi **"ancak ve ancak" (if and only if)** gibi algılamayın. Teorem yalnızca "eğer düzenliyse" der.
+
+- Pompalama ispatında da aynısını yaparız: yanlış olduğundan şüphelendiğimiz şeyi ("L düzenli") doğru kabul eder, mantıklı adımlarla imkânsız bir sonuca varırız. Ara adımlar doğru olduğuna göre hatalı olan, baştaki kabuldür.
+
+### Olmayana ergi akışı
+
+1. "L düzenlidir" diye **varsay**.
+2. O hâlde L pompalama teoremini sağlamalıdır.
+3. Teoremi sağlamayan bir s ∈ L bul (bkz. Bölüm 3).
+4. **Çelişki** ⇒ varsayım yanlıştır ⇒ L düzenli değildir.
+
+## Örnek: L = { 0ⁿ1ⁿ | n ≥ 0 } düzenli değildir
+
+
+
+> **Örnek:** L = { 0ⁿ1ⁿ | n ≥ 0 } dilinin düzenli olmadığını gösterin.
+>
+> L'nin düzenli olduğunu varsayalım. Pompalama uzunluğu p olsun. Test dizgisini şöyle seçelim:
+>
+> **w = 0ᵖ1ᵖ**
+>
+> Böylece |w| ≥ p olur. Dizgiyi üçe bölelim:
+>
+> **w = 0ᵖ1ᵖ = xyz**
+>
+> **y nedir?**
+>
+> **Durum I:** y tek tür sembolden oluşur (y = 0ᵏ veya y = 1ᵏ). O zaman xy²z ∉ L, çünkü 0'ların ve 1'lerin sayısı eşit değildir.
+>
+> **Durum II:** y hem 0 hem 1 içerir. Yine xy²z ∉ L, çünkü semboller sıra dışıdır (sıraları bozulmuştur).
+>
+> **w ∈ L dizgisi pompalanamaz, dolayısıyla L düzenli değildir.**
+
+### Çözümün tamamı
+
+**Durum I: y tek tür sembol içerir**
+- y = 0ᵏ (k ≥ 1) ise xy²z = 0ᵖ⁺ᵏ1ᵖ olur. 0'lar 1'lerden fazladır ⇒ ∉ L.
+- y = 1ᵏ (k ≥ 1) ise xy²z = 0ᵖ1ᵖ⁺ᵏ olur. 1'ler 0'lardan fazladır ⇒ ∉ L.
+
+**Durum II: y hem 0 hem 1 içerir** (y = 0ᵃ1ᵇ, a, b ≥ 1).
+- xy²z = 0ᵖ⁻ᵃ · 0ᵃ1ᵇ0ᵃ1ᵇ · 1ᵖ⁻ᵇ olur. Bu dizgide **1'den sonra 0 gelir**, yani dizgi 0ⁿ1ⁿ biçiminde değildir ⇒ ∉ L.
+
+**Sonuç:** Her olası y için xy²z ∉ L. Bu, pompalama teoreminin 1. koşuluyla çelişir ⇒ **L düzenli değildir.** ∎
+
+### Not: 3. koşulla daha kısa çözüm
+- |xy| ≤ p olduğundan x ve y dizginin **ilk p karakteri** içindedir. Bu karakterlerin hepsi 0'dır.
+- Dolayısıyla **y = 0ᵏ (k ≥ 1)** olmak zorundadır. y = 1ᵏ ve Durum II hiç ortaya çıkmaz.
+- xy²z = 0ᵖ⁺ᵏ1ᵖ ∉ L ⇒ çelişki. ∎
+- Slayttaki durum analizi 3. koşulu kullanmadan da sonuca ulaşır. 3. koşulu kullanmak ise incelenecek durum sayısını azaltır.
+
+
+## Örnek: Palindromlar dili düzenli değildir
+
+
+> **Örnek:** Σ = {0, 1} üzerindeki palindromlar dilinin düzenli olmadığını gösterin.
+>
+> **Palindrom**, tersten okunduğunda da aynı olan dizgidir. Örneğin 000, 1001, 0010100, 0001000, … birer palindromdur.
+>
+> **w = 0ᵖ10ᵖ** = 000…0001000…000
+>
+> *(y olarak ortadaki 1 seçilirse:)* xyⁱz = 0ᵖ 1¹⁺ⁱ 0ᵖ ∈ L
+>
+> **Ama bu imkânsızdır, çünkü |xy| ≤ p.**
+
+
+- Ortadaki 1'i y olarak alırsak, 1'i ne kadar pompalarsak pompalayalım dizgi palindrom olarak kalır (0ᵖ1…10ᵖ). Böyle bir bölünme **çelişki üretmez**.
+- Ancak bu bölünme **geçersizdir**. |xy| ≤ p koşulu, x ile y'nin ilk p karakter içinde kalmasını ister. İlk p karakterin hepsi 0'dır, ortadaki 1 ise (p+1). karakterdir. Dolayısıyla y bu 1'i içeremez.
+- *Not:* y = 1 için doğru ifade xyⁱz = 0ᵖ1ⁱ0ᵖ olurdu. Slayttaki 1¹⁺ⁱ üssü muhtemelen küçük bir yazım farkıdır. Anlatılan fikir aynıdır.
+- **Ders:** 3. koşul (|xy| ≤ p), rakibin "işe yarayan" bölünmeleri seçmesini engeller. Bu nedenle w'yu, pompalanabilir kısmı başa düşecek şekilde seçeriz.
+
+
+> L'nin düzenli olduğunu varsayalım. Pompalama uzunluğu p olsun. Test dizgisini şöyle seçelim:
+>
+> **w = 0ᵖ10ᵖ**
+>
+> Böylece |w| ≥ p olur. Dizgiyi üçe bölelim: w = xyz
+>
+> **y'yi nasıl seçebiliriz?**
+>
+> |xy| ≤ p olduğunu biliyoruz, dolayısıyla y yalnızca 0'lardan oluşur (sol kısımda).
+> y = 0ᵏ olsun. O zaman xyⁱz ∉ L, çünkü ortaya çıkan
+>
+> **0ᵖ⁺ᵏ⁽ⁱ⁻¹⁾ 1 0ᵖ**
+>
+> dizgisi bir palindrom değildir.
+
+
+- *Not 2:* 0ᵖ⁺ᵏ⁽ⁱ⁻¹⁾ ifadesi: Her ek y kopyası k tane 0 ekler. i = 1 asıl dizgiyi verir, i = 2'de +k, i = 0'da −k olur. Bu yüzden ifade **i ≠ 1** için palindrom değildir. İspat için tek bir i (ör. i = 2) yeterlidir.
+- Önceki slayttaki "ortadaki 1'i y seçmek" fikri bu adımda kesin olarak elenir: |xy| ≤ p ⇒ y sol 0 bloğunun içindedir.
+
+### İspatın tamamı
+
+1. Palindromlar dili L'nin düzenli olduğunu varsay. Pompalama uzunluğu p olsun.
+2. **w = 0ᵖ10ᵖ** seç. w bir palindromdur ve |w| = 2p + 1 ≥ p.
+3. |xy| ≤ p ve |y| ≥ 1 olduğundan **y = 0ᵏ (k ≥ 1)** ve y ilk 0 bloğunun içindedir.
+4. i = 2 al: xy²z = **0ᵖ⁺ᵏ 1 0ᵖ**. 1'in solunda p + k, sağında p tane 0 vardır, yani dizgi tersten okunduğunda aynı değildir ⇒ **∉ L**. (i = 0 da işe yarar: 0ᵖ⁻ᵏ10ᵖ ∉ L.)
+5. Çelişki ⇒ **L düzenli değildir.** ∎
+
+### Neden 0ᵖ10ᵖ?
+
+- 0²ᵖ (yalnızca 0'lar) seçmek **işe yaramaz**: y = 0ᵏ pompalandığında sonuç 0ᵐ olur ve bu yine bir palindromdur.
+- Ortadaki **1**, simetrinin merkezini sabitler. Sol taraftaki 0'ların sayısı değişince simetri bozulur.
+
+#  Pumping Lemma (Soru Çözümü)
+
+## Örnek: L = { a²ⁿbᵐc²ⁿ⁺¹ | n, m ≥ 0 } düzenli değildir
+
+
+> **Örnek:** L = { a²ⁿbᵐc²ⁿ⁺¹ | n, m ≥ 0 } dilinin düzenli olmadığını gösterin.
+>
+> L'nin düzenli olduğunu varsayalım. Pompalama uzunluğu p olsun. Test dizgisini şöyle seçelim:
+>
+> **w = a²ᵖbc²ᵖ⁺¹**
+>
+> Böylece |w| ≥ p olur. Dizgiyi üç alt dizgiye bölelim: w = a²ᵖbc²ᵖ⁺¹ = xyz
+>
+> **y = b** seçersek pompalayabiliriz. Ama pompalama teoreminin **3. koşuluna** göre |xy| ≤ p olduğunu biliyoruz, dolayısıyla **y yalnızca a'lardan oluşur**.
+>
+> O hâlde y = aᵏ, k ≥ 1. Bu durumda xyⁱz ∉ L, çünkü ortaya çıkan
+>
+> **a²ᵖ⁺ᵏ⁽ⁱ⁻¹⁾ b c²ᵖ⁺¹**
+>
+> dizgisinde a ve c sembolleri arasındaki ilişki **korunmaz**.
+>
+> **w ∈ L dizgisi pompalanamaz, dolayısıyla L düzenli değildir.**
+
+### Dilin yapısı
+- a'ların sayısı **çift** (2n), c'lerin sayısı **tek** (2n+1).
+- Asıl önemli ilişki: **c sayısı = a sayısı + 1**.
+- b'ler için **hiçbir koşul yok**. Hiç b olmayabilir, 1 tane de olabilir, 1 milyon tane de.
+
+### Açıklama
+
+- **Neden y = b işe yaramaz (rakip açısından neden cazip)?** b'nin sayısı serbest olduğu için b'yi pompalamak dizgiyi dilde tutar ve çelişki çıkmaz. Ancak b, (2p+1). karakterdir ve |xy| ≤ p koşulu y'nin ilk p karakter içinde kalmasını ister. Bu yüzden y = b **geçersiz** bir seçimdir. (Palindrom örneğindeki "ortadaki 1" durumunun aynısı.)
+- **y = aᵏ ise:** xyⁱz'de a sayısı 2p + k(i−1), c sayısı ise 2p + 1 olur. c = a + 1 olabilmesi için k(i−1) = 0, yani i = 1 olmalıdır. Dolayısıyla **i ≠ 1 olan her i** (ör. i = 2 veya i = 0) için dizgi dilin dışına çıkar.
+- Ek olarak k tekse a sayısının çiftliği de bozulur. Ama bunu kullanmaya gerek yoktur, a–c ilişkisinin bozulması tek başına yeterlidir.
+
+
+
+> p = 3, w = a⁶b²c⁷.
+>
+> w = xyz = aaaaaa**bb**ccccccc *(x = aaaaaa, y = bb, z = ccccccc)*
+>
+> **İmkânsız, çünkü xy'nin uzunluğu 3 veya daha az olmalıdır.**
+>
+> xyz = **aaa**aaabbccccccc *(x = ε, y = aaa)*
+>
+> xyyz = a⁹b²c⁷ ∉ L
+
+**Açıklama:**
+- İlk bölünmede y = bb seçilmiş. Pompalansa b sayısı serbest olduğu için dizgi dilde kalırdı. Ama burada |xy| = 8 > 3 olduğundan bu bölünme **geçersizdir**.
+- İkinci bölünmede y = aaa (x = ε) seçilmiş ve i = 2 alınmış: a⁹b²c⁷. Bu dizgide **iki şey birden bozulur**:
+  - a sayısı 9 olur ve çift değildir.
+  - c sayısı 7 olarak kalır, ama 9 + 1 = 10 olmalıydı.
+- Diğer geçerli seçenekler (y = a, aa, x = a ile y = aa, …) için de pompalanan dizgi dilin dışına çıkar.
+
+
+- p = 3 olduğunu hayal edelim. O zaman w = a⁶b²c⁷ (hoca b sayısını 2 alıyor, b'lerin sayısı önemsiz).
+
+- y'yi b'lerden seçersek pompalanır, ama bu seçim 3. koşula aykırıdır. y **ilk 3 sembolden**, yani a'lardan seçilmelidir.
+- y = a, aa ya da aaa seçilsin, bir kez pompalandığında bile a–c ilişkisi bozulur ve dilin dışına çıkılır. Başka y seçeneği yoktur.
+- **Uyarı (hocadan):** İspat bu şekilde **yazılmaz**. p'nin değeri belirsizdir, ispat genel p için yazılır. Sayısal örnek yalnızca kendini ikna etmek içindir.
+
+
+## Örnekler Düzenli mi, değil mi?
+
+> **Örnek:** Aşağıdaki diller düzenli mi, düzenli değil mi?
+>
+> a) A = { aⁿbⁿcⁿ | n ≥ 0 } **HAYIR.** Pompalama teoremini kullanın.
+>
+> b) B = { aⁿ⁺¹bⁿ⁻¹ | n ≥ 1 } **HAYIR.** Pompalama teoremini kullanın.
+>
+> c) C = { a²ⁿb²ᵐ⁺¹ | n, m ≥ 0 } **EVET.** (aa)\*b(bb)\*
+>
+> d) D = { 0ⁿ1ⁿ⁺ᵐ0ᵐ | n, m ≥ 0 } **HAYIR.** Pompalama teoremini kullanın.
+>
+> e) E = { 0ⁿ1ᵐ | n ≥ 3, m ≤ 3 } **EVET.** (000)0\*(ε ∪ 1 ∪ 11 ∪ 111)
+
+### Ana fikir: Önce bak, sonra ispatla
+
+Pompalama teoremine dalmadan önce "bu dili sonlu durumlu bir makineyle tanıyabilir miyim?" diye düşün.
+
+- **Sınırsız** sayıda sembolü **sayıp birbiriyle karşılaştırmak** gerekiyorsa (aⁿ ile bⁿ'in eşitliği, c = a + 1 gibi), sonlu hafızalı bir makine bunu yapamaz ⇒ **düzenli değil**, pompalama teoremiyle ispatla.
+- Sayılar birbirinden **bağımsızsa** ve yalnızca **parite** (tek/çift) veya **sabit sınır** (≥ 3, ≤ 3) gibi koşullar varsa ⇒ **düzenli**, bir DFA/NFA veya düzenli ifade ver.
+
+
+### a) A = { aⁿbⁿcⁿ } — Düzenli değil
+- Bu dil, 0ⁿ1ⁿ'nin üç sembollü versiyonudur.
+- w = aᵖbᵖcᵖ seç. |xy| ≤ p ⇒ y = aᵏ (k ≥ 1).
+- i = 2: aᵖ⁺ᵏbᵖcᵖ. a sayısı b ve c sayısına eşit değildir ⇒ ∉ A. ∎
+
+### b) B = { aⁿ⁺¹bⁿ⁻¹ | n ≥ 1 } — Düzenli değil
+- İlişki: **a sayısı = b sayısı + 2**. Elemanlar: aa, aaab, aaaabb, …
+- w = aᵖ⁺¹bᵖ⁻¹ seç (n = p). |w| = 2p ≥ p.
+- |xy| ≤ p ⇒ y = aᵏ (k ≥ 1). (İlk p+1 karakter a'dır.)
+- i = 2: aᵖ⁺¹⁺ᵏbᵖ⁻¹. Fark artık 2 + k ≠ 2 ⇒ ∉ B. ∎ (i = 0 da çalışır.)
+
+### c) C = { a²ⁿb²ᵐ⁺¹ } — Düzenli
+- Örnek 10-1'e benzer görünür, ama burada **n ve m bağımsızdır**. a ile b arasında bir ilişki yoktur.
+- 2n: a'ların sayısı **çift**. 2m + 1: b'lerin sayısı **tek**.
+- Düzenli ifade: **(aa)\*b(bb)\*** (çift sayıda a, ardından tek sayıda b).
+- Sadece pariteyi tutmak gerektiği için birkaç durumlu bir DFA yeterlidir.
+
+### d) D = { 0ⁿ1ⁿ⁺ᵐ0ᵐ } — Düzenli değil
+- İlişki: **ortadaki 1'lerin sayısı = soldaki 0'lar + sağdaki 0'lar**.
+- Bu ilişkiyi kontrol etmek için dizgi bitene kadar sayıları akılda tutmak gerekir. Bu sınırsız bir sayaç demektir.
+- w = 0ᵖ1²ᵖ0ᵖ seç (n = m = p). |xy| ≤ p ⇒ y = 0ᵏ (soldaki 0'lardan).
+- i = 2: 0ᵖ⁺ᵏ1²ᵖ0ᵖ. 1 sayısı 2p, 0'ların toplamı ise 2p + k ⇒ ∉ D. ∎
+
+### e) E = { 0ⁿ1ᵐ | n ≥ 3, m ≤ 3 } — Düzenli
+- "Karmaşık görünüyor ama çok basit": en az 3 tane 0, ardından en fazla 3 tane 1.
+- Düzenli ifade: **(000)0\*(ε ∪ 1 ∪ 11 ∪ 111)**
+  - (000)0\*: önce 3 tane 0, sonra istenildiği kadar daha 0.
+  - (ε ∪ 1 ∪ 11 ∪ 111): 0, 1, 2 veya 3 tane 1 (m = 0 da dahil).
+- Sınırlar **sabit** (3) olduğu için sonlu sayıda durumla sayılabilir.
+
+### Özet tablo
+
+| Dil | Düzenli mi? | Neden |
+|---|---|---|
+| aⁿbⁿcⁿ | Hayır | Üç sınırsız sayı eşit olmalı |
+| aⁿ⁺¹bⁿ⁻¹ | Hayır | a = b + 2 ilişkisi (sınırsız) |
+| a²ⁿb²ᵐ⁺¹ | Evet | n, m bağımsız; sadece parite |
+| 0ⁿ1ⁿ⁺ᵐ0ᵐ | Hayır | 1'ler = 0'ların toplamı (sınırsız) |
+| 0ⁿ1ᵐ, n ≥ 3, m ≤ 3 | Evet | Sabit sınırlar |
+
+## 16. Örnek: L = { ww | w ∈ {0,1}* } düzenli değildir
+
+
+> **Örnek:** Σ = {0, 1} olmak üzere L = { ww | w ∈ Σ\* } dilinin düzenli olmadığını gösterin.
+>
+> L = { ε, 11, 00, 1010, 001001, 11011101, … }
+>
+> L'nin düzenli olduğunu varsayalım. Pompalama uzunluğu p olsun. Test dizgisini şöyle seçelim:
+>
+> **s = 0ᵖ10ᵖ1**
+>
+> Böylece |s| ≥ p olur. Dizgiyi üç alt dizgiye bölelim: s = 0ᵖ10ᵖ1 = xyz
+>
+> Pompalama teoreminin 3. koşuluna göre |xy| ≤ p, dolayısıyla **y yalnızca 0'lardan oluşur**.
+>
+> O hâlde y = 0ᵏ, k ≥ 1. Bu durumda
+>
+> **xy²z = 0ᵖ⁺ᵏ10ᵖ1 ∉ L**
+>
+> çünkü bu dizgi **ww biçiminde değildir**.
+
+### Dilin yapısı
+
+- ww: bir dizginin **kendisiyle art arda yazılması** (kopyala-yapıştır). Örnek: 1101 · 1101 = 11011101.
+
+- Bu dil palindrom **değildir**. Palindrom simetriktir (tersten okununca aynıdır). ww ise aynı parçanın tekrarıdır. Örneğin 1010 = 10·10, ww biçimindedir ama palindrom değildir.
+
+### Neden 0ᵖ⁺ᵏ10ᵖ1 ww biçiminde değil?
+
+- Dizginin uzunluğu 2p + k + 2'dir.
+  - **k tekse** uzunluk tektir. Tek uzunluklu bir dizgi iki eşit yarıya bölünemez ⇒ ∉ L.
+  - **k çiftse** her yarının uzunluğu p + k/2 + 1 olur. İlk yarı tamamen 0'lardan oluşur (çünkü p + k/2 + 1 ≤ p + k). İkinci yarı ise iki tane 1 içerir. İki yarı eşit değildir ⇒ ∉ L.
+
+### Neden s = 0ᵖ10ᵖ1?
+- *Videodan:* Test dizgisi, **dilin yapısını yansıtmalı** ve sonraki adımları kolaylaştıracak kadar **basit** olmalıdır.
+- w = 0ᵖ1 seçilip ww = 0ᵖ10ᵖ1 elde edilir. Aradaki **1'ler, iki yarının sınırını işaretler**. Soldaki 0 bloğu büyüyünce yarılar artık eşleşmez.
+- **Kötü seçim:** s = 0ᵖ0ᵖ = 0²ᵖ. Rakip y = 00 seçerse pompalanan her dizgi 0'ların sayısı çift olan bir dizgi olur ve bu da ww biçimindedir ⇒ çelişki çıkmaz. (Bkz. Bölüm 4, Örnek 2.)
+- Akış Örnek 9-2 (palindrom) ile hemen hemen aynıdır: 3. koşul y'yi soldaki 0'lara hapseder, pompalama yapıyı bozar.
+
+## 17. Örnek: L = { aⁿbᵐ | n > m } düzenli değildir (aşağı pompalama)
+
+
+> **Örnek 10-4:** L = { aⁿbᵐ | n > m } dilinin düzenli olmadığını gösterin.
+>
+> L'nin düzenli olduğunu varsayalım. Pompalama uzunluğu p olsun. Test dizgisini şöyle seçelim:
+>
+> **w = aᵖ⁺¹bᵖ**
+>
+> Böylece |w| ≥ p olur. Dizgiyi üç alt dizgiye bölelim: w = aᵖ⁺¹bᵖ = xyz
+>
+> Pompalama teoreminin 3. koşulu gereği **y = aᵏ** seçmek zorundayız.
+>
+> xyⁱz = aᵖ⁺¹⁺⁽ⁱ⁻¹⁾ᵏ bᵖ ∈ L
+>
+> **??????** *(Beklenen çelişki çıkmadı!)*
+>
+> y = aa ⇒ xyyyyz = aᵖ⁺⁶bᵖ ∈ L
+
+### Ne oldu? Yukarı pompalama işe yaramıyor
+- Test dizgisi **sınırdan** seçildi: a'lar b'lerden yalnızca **1 fazla** (n > m koşulunu "ucu ucuna" sağlıyor).
+- y = aᵏ yukarı pompalanınca (i ≥ 2) a'ların sayısı daha da artar. Koşul zaten **"a'lar daha fazla"** olduğu için dizgi **dilin içinde kalır**. Önceki ispatlarda olduğu gibi bir çelişki çıkmaz.
+
+- Koşul n < m olsaydı, aᵖbᵖ⁺¹ ile başlayıp yukarı pompalayarak iş hemen biterdi. Burada ise koşul n > m.
+- *Not:* Slaytta y = aa ve i = 4 için aᵖ⁺⁶bᵖ yazıyor. Formüle göre bu aᵖ⁺¹⁺³·²bᵖ = **aᵖ⁺⁷bᵖ** olmalı. Bu muhtemelen küçük bir yazım farkıdır, sonuç (∈ L) değişmez.
+- *Not:* xyⁱz ∈ L ifadesi yalnızca **i ≥ 1** için doğrudur. i = 0 için durum farklıdır (aşağıya bakın).
+
+### ⚠️ Kritik uyarı (hocadan)
+**"Pompalanıyor, demek ki dil düzenli" sonucuna sakın varmayın!**
+- Bir bölünme ve bazı i değerleri için pompalamanın çalışması hiçbir şey ispatlamaz.
+- Pompalama teoremi her i ≥ 0 için ister. Bir de **i = 0**'ı denemek gerekir.
+
+### Çözüm: Aşağı pompalama (i = 0, "kes")
+
+
+> **Aşağı pompalamamız gerekiyor.**
+>
+> L'nin düzenli olduğunu varsayalım. Pompalama uzunluğu p olsun. Test dizgisini şöyle seçelim: **w = aᵖ⁺¹bᵖ**. Böylece |w| ≥ p olur. Dizgiyi üç alt dizgiye bölelim: w = aᵖ⁺¹bᵖ = xyz
+>
+> Pompalama teoreminin **3. koşulu** gereği **y = aᵏ** seçmek zorundayız.
+>
+> Pompalama teoreminin **1. koşuluna** göre her i ≥ 0 için xyⁱz ∈ L olmalıdır. Ama **i = 0** alırsak
+>
+> xyyz = **aᵖ⁺¹⁻ᵏbᵖ ∉ L**
+>
+> elde ederiz.
+>
+> **w ∈ L dizgisi pompalanamaz, dolayısıyla L düzenli değildir.**
+
+- *Not:* Slaytta i = 0 için "xyyz" yazıyor. i = 0'da y hiç yazılmaz, yani doğrusu **xy⁰z = xz** olmalı. Bu bir yazım hatasıdır. Sağ taraftaki aᵖ⁺¹⁻ᵏbᵖ ifadesi doğrudur.
+
+**Açıklama:**
+- **i = 0** al, yani y'yi kes: xz = **aᵖ⁺¹⁻ᵏbᵖ**.
+- k ≥ 1 olduğundan a sayısı p + 1 − k ≤ p olur. b sayısı ise p'dir.
+  - k = 1 ise a sayısı = b sayısı (eşitlik).
+  - k ≥ 2 ise a sayısı < b sayısı.
+- Her iki durumda da n > m koşulu bozulur ⇒ **xz ∉ L**.
+- Çelişki ⇒ **L düzenli değildir.** ∎
+
+### Dersler
+
+
+- Test dizgisini sınırdan seçmek (aᵖ⁺¹bᵖ) burada kritiktir. Tek bir adım aşağı pompalamak koşulu bozar.
+- Bu örnek, notlardaki Bölüm 4 / Örnek 3 (0ⁱ1ʲ, i > j) ile aynıdır.
+
+## Örnek: Asal uzunluklu dizgiler dili düzenli değildir
+
+
+> **Örnek :** Σ = {0, 1} alfabesi üzerinde, bütün dizgilerin uzunluğu **asal sayı** olan L dilini ele alalım. L'nin düzenli olmadığını gösterin.
+>
+> L'nin düzenli olduğunu varsayalım. Pompalama uzunluğu p olsun. **n > p olan bir asal sayı n seçelim.** Bu durumda |w| = n ise s dizgisi pompalama teoreminin ölçütlerini sağlar. Dizgiyi üç alt dizgiye bölelim:
+>
+> w = xyz
+>
+> Pompalama teoreminin 3. koşuluna göre |xy| ≤ p. Dolayısıyla |y| ≤ p.
+>
+> |y| = k ≤ p olsun.
+>
+> **i = n + 1 seçelim.**
+>
+> |xyⁱz| = |xyⁿ⁺¹z| = |xyzyⁿ| = n + nk = **n(1 + k)**
+>
+> **Bu bir asal sayı değildir.**
+
+### Dilin yapısı
+
+- L = { w ∈ {0,1}\* : |w| asal }. Uzunluğu 2, 3, 5, 7, 11, … olan bütün dizgiler.
+- Dizgideki 0 ve 1'lerin **hiçbir önemi yok**. Sadece **uzunluğa** bakılır.
+- *Not:* Slaytta hem s hem w kullanılmış, ikisi aynı dizgidir.
+
+### Sezgi
+
+- Soru şu: Asal uzunluklu bir dizgiye sabit uzunlukta bir parçayı tekrar tekrar eklediğimizde, uzunluk **hep** asal kalabilir mi?
+
+- Örnek: 43 + 4 = 47 (asal), 47 + 4 = 51 = 3 · 17 (asal değil).
+- Hiçbir zaman sonsuza kadar asal kalamaz. Parçayı bir noktada **asal sayının kendisi kadar** eklediğimizde uzunluk o asal sayıya bölünebilir olur. İspatın kilit fikri budur: **i = n + 1** seçmek, tam olarak n tane ek kopya eklemek demektir.
+
+### İspatın adımları
+
+1. L düzenli olsun, p pompalama uzunluğu olsun.
+2. **n > p olan bir asal sayı seç.** Sonsuz sayıda asal olduğu için böyle bir n her zaman vardır. (*Dikkat:* p burada "prime" değil, pompalama uzunluğudur. Notasyon kafa karıştırabilir.)
+3. |w| = n olan herhangi bir w ∈ L al. |w| = n > p olduğu için teorem uygulanabilir.
+4. w = xyz, |xy| ≤ p ⇒ **k = |y| ≤ p**, ayrıca 2. koşuldan **k ≥ 1**.
+5. **i = n + 1** al. Uzunluk hesabı:
+   - xyⁿ⁺¹z, xyz'ye n tane fazladan y eklenmiş hâlidir.
+   - Sırası farklı olsa da |xyⁿ⁺¹z| = |xyzyⁿ| olur (hoca: "dizgiler farklı, ama uzunlukları aynı").
+   - |xyz| = n ve |yⁿ| = nk ⇒ toplam **n + nk = n(1 + k)**.
+6. n ≥ 2 ve 1 + k ≥ 2 olduğu için n(1 + k) **iki çarpanlı** bir sayıdır, asal değildir ⇒ xyⁿ⁺¹z ∉ L.
+7. Çelişki ⇒ **L düzenli değildir.** ∎
+
+### Sayısal örnek (sadece sezgi için)
+
+
+> Örneğin pompalama uzunluğunun **p = 100** olduğunu varsayalım.
+>
+> **|w| = n = 107** seçelim.
+>
+> **|y| = k = 12 ≤ 100** olsun.
+>
+> **i = 108 seçelim.**
+>
+> |xy¹⁰⁸z| = |xyzy¹⁰⁷| = 107 + 12 · 107 = **107 · 13**
+
+**Açıklama:**
+- p = 100 olsun. 100'den büyük bir asal seç: **n = 107**.
+- |y| = k = 12 olsun (100'den küçük herhangi bir sayı olabilir).
+- i = n + 1 = **108** al: uzunluk 107 + 107 · 12 = 107 · 13 = **1391**. Bu asal değildir.
+- k hangi değeri alırsa alsın (3, 5, 12, 98, …) uzunluk **107 · (k + 1)** olur. Tek, çift ya da asal olması fark etmez, sonuç hiçbir zaman asal değildir.
+
+
+

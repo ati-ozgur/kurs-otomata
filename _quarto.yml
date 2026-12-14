@@ -20,6 +20,7 @@ book:
     - regex-tr.qmd
     - content/boso-to-regex-ornekler.qmd
     - content/regex-to-boso-ornekler.qmd
+    - pompalama-teoremi.qmd
     - summary.qmd
     - references.qmd
 
