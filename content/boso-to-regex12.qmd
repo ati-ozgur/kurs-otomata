@@ -1,0 +1,75 @@
+## Örnek:
+
+ Mermaid diyagramı
+
+```{mermaid}
+
+flowchart LR
+    start(( )) --> q1((q1))
+    q1 -- a --> q1
+    q1 -- b --> q2((q2))
+    q2 -- c --> q3(((q3)))
+    q3 -- c --> q3
+```
+
+### Durum eleme ile çözüm
+
+**Adım 0: Hazırlık**
+
+Yeni bir başlangıç durumu S ekliyoruz (S –ε→ q1) ve yeni bir kabul durumu F ekliyoruz (q3 –ε→ F). Böylece başlangıç ve kabul durumlarına dışarıdan ok gelmiyor, geriye tek bir S → F oku kalıyor.
+
+```{mermaid}
+flowchart LR
+    S((S)) -- ε --> q1((q1))
+    q1 -- a --> q1
+    q1 -- b --> q2((q2))
+    q2 -- c --> q3((q3))
+    q3 -- c --> q3
+    q3 -- ε --> F(((F)))
+```
+
+**Adım 1: q2'yi ele**
+
+q2'nin bir giriş oku (q1 –b→) ve bir çıkış oku (–c→ q3) var, kendi üzerinde döngüsü yok.
+q1 → q2 → q3 yolu: `b · c` = `bc`
+
+```{mermaid}
+flowchart LR
+    S((S)) -- ε --> q1((q1))
+    q1 -- a --> q1
+    q1 -- bc --> q3((q3))
+    q3 -- c --> q3
+    q3 -- ε --> F(((F)))
+```
+
+**Adım 2: q3'ü ele**
+
+q3'ün bir giriş oku (q1 –bc→), bir döngüsü (`c`) ve bir çıkış oku (–ε→ F) var.
+q1 → q3 → F yolu: `bc · c* · ε` = `bcc*` = `bc⁺`
+
+```{mermaid}
+flowchart LR
+    S((S)) -- ε --> q1((q1))
+    q1 -- a --> q1
+    q1 -- "bc⁺" --> F(((F)))
+```
+
+**Adım 3: q1'i ele**
+
+q1'in bir giriş oku (S –ε→), bir döngüsü (`a`) ve bir çıkış oku (–bc⁺→ F) var.
+S → q1 → F yolu: `ε · a* · bc⁺` = `a*bc⁺`
+
+```{mermaid}
+flowchart LR
+    S((S)) -- "a*bc⁺" --> F(((F)))
+```
+
+---
+
+**Kullanılan kural:** Bir ara durum X elenirken, her P → X → Q yolu için
+
+> **P → Q etiketi = (P→X) · (X döngüsü)\* · (X→Q)**
+
+yazılır. P → Q arasında zaten bir ok varsa, yeni ifade ona `+` ile eklenir.
+
+### Sonuç: **`a*bc⁺`**
