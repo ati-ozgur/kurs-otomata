@@ -1,0 +1,5 @@
+# Örnekler: Düzenli İfadelerden (Regex) BOSO'ya Dönüşüm 
+
+1. ((a ∪ b) c)*
+2.
+3. 

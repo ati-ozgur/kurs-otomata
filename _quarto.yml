@@ -19,6 +19,7 @@ book:
     - regular-languages-tr.qmd
     - regex-tr.qmd
     - content/boso-to-regex-ornekler.qmd
+    - content/regex-to-boso-ornekler.qmd
     - summary.qmd
     - references.qmd
 
